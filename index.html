@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ჭადრაკი">
+<meta name="theme-color" content="#3b2a1e">
+<meta name="format-detection" content="telephone=no">
+<title>ჭადრაკი ნულიდან</title>
+<style>
+:root{--bg:#f5f0e9;--card:#fff;--soft:#e9e2d7;--tx:#1e1b18;--tx2:#5c544b;--bd:rgba(0,0,0,.12);--bd2:rgba(0,0,0,.25);--pri:#3b2a1e;--onp:#fff;--ok:#dcf0d4;--okf:#3d8b2b;--no:#fbeac4;--inf:#e4ecf7;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#131110;--card:#1f1c19;--soft:#2c2824;--tx:#efe9e2;--tx2:#bdb3a8;--bd:rgba(255,255,255,.12);--bd2:rgba(255,255,255,.25);--pri:#ead9c3;--onp:#1e1b18;--ok:#21391c;--okf:#6dbf57;--no:#3e3118;--inf:#1c2a3c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,"Noto Sans Georgian",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior-y:none}
+button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+#hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;min-height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:#3b2a1e;color:#fff}
+#hb{border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;padding:8px 12px;min-height:40px;visibility:hidden}
+#ht{flex:1;min-width:0;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:560px;margin:0 auto;padding:12px max(14px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.b{display:block;width:100%;min-height:52px;margin:8px 0;padding:12px 16px;border-radius:14px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);font-size:17px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.b.p{background:var(--pri);border-color:var(--pri);color:var(--onp)}
+.b:active,.k:active,#hb:active{transform:scale(.98);opacity:.85}.b:disabled{opacity:.4}
+.okb{background:var(--ok)!important;border-color:var(--okf)!important;color:var(--tx)!important}.nob{background:var(--no)!important;color:var(--tx)!important}
+.r{display:flex;gap:8px}.r .b{flex:1;min-width:0;text-align:center;font-size:15px;padding:10px 6px}
+.k{border:1px solid var(--bd2);background:transparent;color:var(--tx);border-radius:10px;padding:8px 14px;font-size:15px;margin:6px 0}
+.cd{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.fb{border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--inf)}.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.m{color:var(--tx2);font-size:14px}.t{display:flex;align-items:center;gap:12px;margin:6px 0}.t svg.pc{width:52px;height:52px;flex:none}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--okf)}
+.dots{display:flex;gap:4px;margin:4px 0}.dots i{flex:1;height:6px;border-radius:3px;background:var(--soft)}.dots i.on{background:var(--okf)}
+#tz{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(92vw,520px);z-index:20;pointer-events:none}#tz .fb{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.bw{position:relative;width:100%;max-width:520px;max-width:min(520px,76svh);margin:8px auto;container-type:inline-size}
+.bd{display:grid;grid-template-columns:repeat(8,1fr);border-radius:8px;overflow:hidden;touch-action:none}.bd *{pointer-events:none}
+.s{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1}.lt{background-color:#f0d9b5}.dk{background-color:#b58863}
+.ls{background-image:linear-gradient(rgba(255,220,50,.45),rgba(255,220,50,.45))}.hl{background-image:linear-gradient(rgba(255,200,0,.55),rgba(255,200,0,.55))}.hn{background-image:linear-gradient(rgba(40,110,255,.5),rgba(40,110,255,.5))}.gd{background-image:linear-gradient(rgba(30,190,80,.55),rgba(30,190,80,.55))}.sl{background-image:linear-gradient(rgba(20,120,40,.6),rgba(20,120,40,.6))}.bd .bad{background-image:linear-gradient(rgba(230,60,40,.65),rgba(230,60,40,.65))}.ck{background-image:radial-gradient(circle,rgba(255,0,0,.9),rgba(255,0,0,.35) 50%,transparent 75%)}
+.dt::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28);z-index:2}.cp::after{content:'';position:absolute;inset:3%;border-radius:50%;border:4px solid rgba(0,0,0,.28);z-index:2}
+svg.pc{display:inline-block;vertical-align:middle;width:28px;height:28px}.s svg.pc{display:block;width:88%;height:88%;position:relative;z-index:1}.lf svg.pc{opacity:.3}
+.st{font-size:24px;font-size:8cqw;color:#f5b301;line-height:1}
+.c1,.c2{position:absolute;font-style:normal;font-size:11px;font-weight:600;line-height:1}.c1{left:2px;top:2px}.c2{right:2px;bottom:2px}.lt i{color:#8a6440}.dk i{color:#f0d9b5}
+.ar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.gh{position:absolute;display:none;width:13cqw;height:13cqw;transform:translate(-50%,-70%);pointer-events:none;z-index:5}.gh svg.pc{width:100%;height:100%}
+.pr{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;gap:6px;z-index:6;border-radius:8px}.pr button{background:#fff;border:0;border-radius:12px;width:23%;padding:6px 0;color:#222;font-size:12px;line-height:1.2}.pr svg.pc{display:block;width:70%;height:auto;aspect-ratio:1/1;margin:0 auto 2px}
+.cap{min-height:26px}.cap svg.pc{width:22px;height:22px;margin-right:-4px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.gal div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}.gal svg.pc{width:40px;height:40px}
+</style>
+</head>
+<body>
+<header id="hd"><button id="hb" type="button">‹ მთავარი</button><span id="ht">ჭადრაკი ნულიდან</span></header>
+<main id="cz"><div class="cd">აპლიკაცია იტვირთება… თუ ეს წარწერა არ ქრება, ფაილი ბოლომდე არ ჩაიწერა — ჩააკოპირე კოდი თავიდან.</div></main>
+<div id="tz" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+const F='abcdefgh',sn=s=>F[s&7]+(8-(s>>3)),si=n=>(8-n[1])*8+F.indexOf(n[0]),op=c=>c=='w'?'b':'w',iw=p=>p<'a',U=p=>p.toUpperCase(),rn=n=>Math.random()*n|0,pk=a=>a[rn(a.length)];
+const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',PW='4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1';
+const DI=[[-1,0],[1,0],[0,1],[0,-1],[-1,1],[-1,-1],[1,1],[1,-1]],NO=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],RY=[],KN=[],KG=[];
+for(let s=0;s<64;s++){const r=s>>3,c=s&7,ok=(a,b)=>a>=0&&a<8&&b>=0&&b<8;RY[s]=DI.map(([a,b])=>{const o=[];let x=r+a,y=c+b;while(ok(x,y)){o.push(x*8+y);x+=a;y+=b}return o});KN[s]=NO.filter(([a,b])=>ok(r+a,c+b)).map(([a,b])=>(r+a)*8+c+b);KG[s]=DI.filter(([a,b])=>ok(r+a,c+b)).map(([a,b])=>(r+a)*8+c+b)}
+function fen(f){let[a,t,c,e,hh,mm]=f.split(' ');const p={b:Array(64).fill(null),turn:t||'w',ca:0,ep:-1,hm:+hh||0,fm:+mm||1,st:[],kw:-1,kb:-1};let i=0;for(const ch of a){if(ch=='/')continue;if(ch>='1'&&ch<='8')i+=+ch;else{p.b[i]=ch;if(ch=='K')p.kw=i;if(ch=='k')p.kb=i;i++}}c=c||'-';if(c.includes('K'))p.ca|=1;if(c.includes('Q'))p.ca|=2;if(c.includes('k'))p.ca|=4;if(c.includes('q'))p.ca|=8;if(e&&e!='-')p.ep=si(e);return p}
+function tf(p,s){let o='';for(let r=0;r<8;r++){let e=0;for(let c=0;c<8;c++){const x=p.b[r*8+c];if(!x)e++;else{if(e)o+=e;e=0;o+=x}}if(e)o+=e;if(r<7)o+='/'}const c=(p.ca&1?'K':'')+(p.ca&2?'Q':'')+(p.ca&4?'k':'')+(p.ca&8?'q':'');o+=' '+p.turn+' '+(c||'-')+' '+(p.ep>=0?sn(p.ep):'-');return s?o:o+' '+p.hm+' '+p.fm}
+const mv=(f,t,pc,cp,fl,pr)=>({f,t,pc,cp:cp||null,fl:fl||'n',pr:pr||null});
+function att(p,s,by){const B=p.b,w=by=='w',r=s>>3,c=s&7,pr=r+(w?1:-1);if(pr>=0&&pr<8){const P=w?'P':'p';if(c>0&&B[pr*8+c-1]==P||c<7&&B[pr*8+c+1]==P)return true}const N=w?'N':'n',K=w?'K':'k',Rk=w?'R':'r',Bb=w?'B':'b',Q=w?'Q':'q';for(const x of KN[s])if(B[x]==N)return true;for(const x of KG[s])if(B[x]==K)return true;for(let d=0;d<8;d++)for(const x of RY[s][d]){const t=B[x];if(!t)continue;if(t==Q||t==(d<4?Rk:Bb))return true;break}return false}
+const chk=(p,c)=>{const k=c=='w'?p.kw:p.kb;return k>=0&&att(p,k,op(c))};
+function ps(p,us){const o=[],B=p.b,w=us=='w';for(let s=0;s<64;s++){const pc=B[s];if(!pc||iw(pc)!=w)continue;const t=U(pc);
+if(t=='P'){const r=s>>3,c=s&7,d=w?-1:1,nr=r+d;if(nr<0||nr>7)continue;const L=nr==(w?0:7),one=nr*8+c,add=(x,cp,fl)=>{if(L)for(const q of'QRBN')o.push(mv(s,x,pc,cp,fl,w?q:q.toLowerCase()));else o.push(mv(s,x,pc,cp,fl))};
+if(!B[one]){add(one,null,'n');if(r==(w?6:1)&&!B[one+d*8])o.push(mv(s,one+d*8,pc,null,'b'))}
+for(const dc of[-1,1]){const cc=c+dc;if(cc<0||cc>7)continue;const x=nr*8+cc,tp=B[x];if(tp&&iw(tp)!=w)add(x,tp,'c');else if(!tp&&x==p.ep)o.push(mv(s,x,pc,w?'p':'P','e'))}}
+else if(t=='N'||t=='K'){for(const x of(t=='N'?KN:KG)[s]){const tp=B[x];if(!tp)o.push(mv(s,x,pc));else if(iw(tp)!=w)o.push(mv(s,x,pc,tp,'c'))}if(t=='K')cs(p,s,w,o)}
+else{const a=t=='B'?4:0,b=t=='R'?4:8;for(let d=a;d<b;d++)for(const x of RY[s][d]){const tp=B[x];if(!tp){o.push(mv(s,x,pc));continue}if(iw(tp)!=w)o.push(mv(s,x,pc,tp,'c'));break}}}return o}
+function cs(p,s,w,o){const B=p.b,e=w?'b':'w',k=w?60:4,R=w?'R':'r',b=w?0:2;if(s!=k)return;if(p.ca&(1<<b)&&B[k+3]==R&&!B[k+1]&&!B[k+2]&&!att(p,k,e)&&!att(p,k+1,e)&&!att(p,k+2,e))o.push(mv(k,k+2,B[k],null,'k'));if(p.ca&(2<<b)&&B[k-4]==R&&!B[k-1]&&!B[k-2]&&!B[k-3]&&!att(p,k,e)&&!att(p,k-1,e)&&!att(p,k-2,e))o.push(mv(k,k-2,B[k],null,'q'))}
+function mk(p,m){p.st.push([p.ca,p.ep,p.hm,p.fm,m]);const B=p.b,w=p.turn=='w';B[m.f]=null;B[m.t]=m.pr||m.pc;if(m.fl=='e')B[m.t+(w?8:-8)]=null;else if(m.fl=='k'){B[m.t-1]=B[m.t+1];B[m.t+1]=null}else if(m.fl=='q'){B[m.t+1]=B[m.t-2];B[m.t-2]=null}
+if(m.pc=='K'){p.kw=m.t;p.ca&=~3}else if(m.pc=='k'){p.kb=m.t;p.ca&=~12}for(const[q,b]of[[63,1],[56,2],[7,4],[0,8]])if(m.f==q||m.t==q)p.ca&=~b;p.ep=m.fl=='b'?(m.f+m.t)>>1:-1;p.hm=(U(m.pc)=='P'||m.cp)?0:p.hm+1;if(!w)p.fm++;p.turn=w?'b':'w'}
+function um(p){const[ca,ep,hm,fm,m]=p.st.pop();p.turn=op(p.turn);const B=p.b,w=p.turn=='w';B[m.f]=m.pc;if(m.fl=='e'){B[m.t]=null;B[m.t+(w?8:-8)]=m.cp}else B[m.t]=m.cp;if(m.fl=='k'){B[m.t+1]=B[m.t-1];B[m.t-1]=null}else if(m.fl=='q'){B[m.t-2]=B[m.t+1];B[m.t+1]=null}if(m.pc=='K')p.kw=m.f;else if(m.pc=='k')p.kb=m.f;p.ca=ca;p.ep=ep;p.hm=hm;p.fm=fm}
+function lg(p){const us=p.turn,o=[];for(const m of ps(p,us)){mk(p,m);if(!chk(p,us))o.push(m);um(p)}return o}
+const uci=m=>sn(m.f)+sn(m.t)+(m.pr?m.pr.toLowerCase():''),cl=p=>fen(tf(p)),tg=(P,s)=>[...new Set(lg(P).filter(m=>m.f==s).map(m=>m.t))];
+function pf(p,d){if(!d)return 1;const ms=lg(p);if(d==1)return ms.length;let n=0;for(const m of ms){mk(p,m);n+=pf(p,d-1);um(p)}return n}
+function ins(p){let n=0;for(const x of p.b)if(x){const t=U(x);if('PRQ'.includes(t))return false;if(t!='K')n++}return n<=1}
+function stat(p,keys){const ms=lg(p);if(!ms.length)return chk(p,p.turn)?{k:'mate',w:op(p.turn)}:{k:'stale'};if(p.hm>=100)return{k:'fifty'};if(ins(p))return{k:'ins'};if(keys){const k=tf(p,1);if(keys.filter(x=>x==k).length>=3)return{k:'rep'}}return null}
+function pos(p,o={}){if(p=='S')return fen(START);const P=fen('8/8/8/8/8/8/8/8 '+(o.t||'w')+' '+(o.c||'-')+' '+(o.ep||'-'));for(const k of(p||'').split(' '))if(k){const s=si(k.slice(1));P.b[s]=k[0];if(k[0]=='K')P.kw=s;if(k[0]=='k')P.kb=s}return P}
+const V={P:100,N:320,B:330,R:500,Q:900,K:0};
+function ev(p){const B=p.b;let s=0,np=0,mw=0,mb=0;for(const x of B)if(x&&!'PpKk'.includes(x))np+=V[U(x)];const eg=np<=1300;
+for(let i=0;i<64;i++){const x=B[i];if(!x)continue;const w=iw(x),t=U(x),r=w?i>>3:7-(i>>3),c=i&7,cd=Math.max(Math.abs(2*r-7),Math.abs(2*c-7));let v=V[t];
+if(t=='P')v+=(6-r)*(r<3?14:6)+((c==3||c==4)&&r<6?12:0);else if(t=='N')v+=(7-cd)*7-20;else if(t=='B')v+=(7-cd)*4;else if(t=='R')v+=r==1?20:0;else if(t=='Q')v+=(7-cd)*2;else v+=eg?(7-cd)*8:(r==7?(c<3||c>5?30:5):-30);
+if(w){s+=v;mw+=V[t]}else{s-=v;mb+=V[t]}}
+if(eg&&p.kw>=0&&p.kb>=0&&Math.abs(mw-mb)>=400){const L=mw>mb?p.kb:p.kw,W=mw>mb?p.kw:p.kb,cd=Math.max(Math.abs(2*(L>>3)-7),Math.abs(2*(L&7)-7)),kd=Math.abs((L>>3)-(W>>3))+Math.abs((L&7)-(W&7)),bo=cd*10+(14-kd)*4;s+=mw>mb?bo:-bo}return p.turn=='w'?s:-s}
+let ND=0,DL=0,AB=false;const MT=1e5;
+const ord=ms=>{for(const m of ms)m.o=(m.cp?10*V[U(m.cp)]-V[U(m.pc)]+1e3:0)+(m.pr?800:0);return ms.sort((a,b)=>b.o-a.o)};
+function qs(p,a,b,d){if((++ND&1023)==0&&Date.now()>DL)AB=true;if(AB)return 0;const sp=ev(p);if(sp>=b)return sp;if(sp>a)a=sp;if(d>5)return sp;const us=p.turn;for(const m of ord(ps(p,us).filter(m=>m.cp||m.pr))){mk(p,m);if(chk(p,us)){um(p);continue}const v=-qs(p,-b,-a,d+1);um(p);if(AB)return 0;if(v>=b)return v;if(v>a)a=v}return a}
+function ng(p,d,a,b,pl){if((++ND&1023)==0&&Date.now()>DL)AB=true;if(AB)return 0;const ms=lg(p);if(!ms.length)return chk(p,p.turn)?-MT+pl:0;if(p.hm>=100)return 0;if(d<=0)return qs(p,a,b,0);let bs=-1e9;for(const m of ord(ms)){mk(p,m);const v=-ng(p,d-1,-b,-a,pl+1);um(p);if(AB)return 0;if(v>bs)bs=v;if(v>a)a=v;if(a>=b)break}return bs}
+function think(p0,D,ms,nz){const p=cl(p0),rt=ord(lg(p));if(!rt.length)return null;DL=Date.now()+ms;AB=false;let best=rt[0],bv=0;for(let d=1;d<=D;d++){let a=-1e9,cb=null,cv=-1e9;for(const m of rt){mk(p,m);let v=-ng(p,d-1,-1e9,-a,1);um(p);if(AB)break;v+=nz?(Math.random()*2-1)*nz:0;if(v>cv){cv=v;cb=m}if(v>a)a=v}if(AB&&d>1)break;if(cb){best=cb;bv=cv}rt.sort((x,y)=>(y==best)-(x==best));if(cv>MT-100||AB)break}return{m:best,v:bv}}
+function ai(p,l,f){if(l==1){const ms=lg(p);if(!ms.length)return null;if(Math.random()<.3)return pk(ms);let b=ms[0],bv=-1e9;for(const m of ms){mk(p,m);const v=-ev(p)+(Math.random()*2-1)*120;um(p);if(v>bv){bv=v;b=m}}return b}const r=l==2?think(p,2,f?150:800,30):think(p,4,f?150:1500,5);return r&&r.m}
+function sc(p,m){DL=Date.now()+300;AB=false;mk(p,m);const v=-ng(p,1,-1e9,1e9,1);um(p);return v}
+function m1(p){for(const m of lg(p)){mk(p,m);const x=!lg(p).length&&chk(p,p.turn);um(p);if(x)return m}return null}
+const NKP='M34 74Q32 60 42 50Q36 53 28 51Q19 48 22 40L42 22Q44 14 50 13L55 20Q73 25 75 46Q76 62 70 74Z',BSP='M22 88H78V82Q78 76 72 76H28Q22 76 22 82Z';
+const PSH={P:'<path d="M32 74Q35 57 43 47A14 14 0 1 1 57 47Q65 57 68 74Z"/>',R:'<path d="M30 74L34 42H26V20H36V28H45V20H55V28H64V20H74V42H66L70 74Z"/>',B:'<path d="M34 74Q28 56 38 42Q44 32 50 24Q56 32 62 42Q72 56 66 74Z"/><circle cx="50" cy="17" r="6"/><path d="M55 38L45 50" fill="none" stroke="#D"/>',N:'<path d="'+NKP+'"/><circle cx="40" cy="31" r="3.5" fill="#D" stroke="none"/>',Q:'<path d="M28 74L20 34L31 54L35 26L43 50L50 22L57 50L65 26L69 54L80 34L72 74Z"/><circle cx="20" cy="31" r="5"/><circle cx="35" cy="23" r="5"/><circle cx="50" cy="18" r="5"/><circle cx="65" cy="23" r="5"/><circle cx="80" cy="31" r="5"/>',K:'<path d="M30 74Q24 52 34 45Q42 39 50 42Q58 39 66 45Q76 52 70 74Z"/><path d="M46 8H54V16H62V24H54V40H46V24H38V16H46Z"/>'};
+const pcH=x=>{const w=iw(x);return'<svg class="pc" viewBox="0 0 100 100" aria-hidden="true"><g fill="'+(w?'#fff':'#2a2622')+'" stroke="'+(w?'#2a2622':'#000')+'" stroke-width="4" stroke-linejoin="round"><path d="'+BSP+'"/>'+PSH[U(x)].replace(/#D/g,w?'#2a2622':'#fff')+'</g></svg>'};
+const PN={K:['მეფე','მეფეს','მეფის','მეფედ'],Q:['ლაზიერი','ლაზიერს','ლაზიერის','ლაზიერად'],R:['ეტლი','ეტლს','ეტლის','ეტლად'],B:['კუ','კუს','კუს','კუდ'],N:['მხედარი','მხედარს','მხედრის','მხედრად'],P:['პაიკი','პაიკს','პაიკის','პაიკად']};
+const RU={R:'ეტლი სწორი ხაზებით დადის — წინ, უკან და გვერდზე, რამდენ უჯრასაც გინდა.',B:'კუ ირიბად დადის — დიაგონალებით, რამდენ უჯრასაც გინდა.',Q:'ლაზიერი სწორად და ირიბად დადის — რამდენ უჯრასაც გინდა.',K:'მეფე ნებისმიერი მიმართულებით დადის, ოღონდ ერთი უჯრით.',N:'მხედარი „ორი და ერთი“ ნახტომით დადის: ორი უჯრა სწორად, ერთი — გვერდზე. ფიგურებზე გადახტება.',P:'პაიკი წინ დადის ერთი უჯრით (პირველ სვლაზე — ორითაც), ფიგურას კი ირიბად იღებს.'};
+function wi(p,f,t){const pc=p.b[f],T=U(pc),us=iw(pc)?'w':'b',tp=p.b[t],fr=f>>3,dr=(t>>3)-fr,dc=(t&7)-(f&7),ar=Math.abs(dr),ac=Math.abs(dc);
+if(tp&&iw(tp)==iw(pc))return'იქ შენი ფიგურა დგას — საკუთარ ფიგურას ვერ აიღებ.';
+if(ps(p,us).some(m=>m.f==f&&m.t==t))return chk(p,us)?'შენი მეფე შახშია! ჯერ მეფე უნდა გადაარჩინო: გაიქეცი, აიღე თავდამსხმელი ან შუაში ფიგურა ჩააყენე.':T=='K'?'მეფე ვერ დადგება უჯრაზე, რომელსაც მოწინააღმდეგე უტევს.':'ამ სვლის შემდეგ შენს მეფეს თავს დაესხმებიან — ასეთი სვლა აკრძალულია.';
+if(T=='K'&&ar==0&&ac==2){const k=dc>0,bit=(k?1:2)<<(us=='w'?0:2);if(!(p.ca&bit))return'როქი შეუძლებელია: მეფე ან ეტლი უკვე დაიძრა ადგილიდან.';if(chk(p,us))return'როქი შეუძლებელია: მეფე შახშია.';if((k?[f+1,f+2]:[f-1,f-2,f-3]).some(x=>p.b[x]))return'როქი შეუძლებელია: მეფესა და ეტლს შორის ფიგურა დგას.';return'როქი შეუძლებელია: მეფე შეტევის ქვეშ მყოფ უჯრაზე გაივლიდა.'}
+if(T=='P'){const fw=us=='w'?-1:1;if(dr*fw<=0)return'პაიკი მხოლოდ წინ დადის — უკან და გვერდზე ვერ წავა.';if(dc==0){if(tp)return'პაიკი წინ მდგომ ფიგურას ვერ აიღებს — ის მხოლოდ ირიბად იღებს.';if(ar==2&&fr!=(us=='w'?6:1))return'ორი უჯრით სვლა პაიკს მხოლოდ პირველ სვლაზე შეუძლია.';if(ar==2)return'პაიკის წინ ფიგურა დგას — ის ვერ გადახტება.'}if(ac==1&&ar==1&&!tp)return'პაიკი ირიბად მხოლოდ მაშინ დადის, როცა მოწინააღმდეგის ფიგურას იღებს.';return'პაიკი ასე ვერ დადის. '+RU.P}
+const g={R:(ar==0)!=(ac==0),B:ar==ac&&ar>0,Q:(ar==0)!=(ac==0)||ar==ac&&ar>0,K:false,N:ar*ac==2}[T];if(g)return'გზაზე სხვა ფიგურა დგას. '+PN[T][0]+' ფიგურებზე ვერ გადახტება — ეს მხოლოდ მხედარს შეუძლია.';return PN[T][0]+' ასე ვერ დადის. '+RU[T]}
+function me(m,pa){const T=U(m.pc);let s;if(m.fl=='k'||m.fl=='q')s='როქი: მეფემ ეტლისკენ ორი ნაბიჯი გადადგა, ეტლი კი მის მეორე მხარეს დადგა.';else if(m.fl=='e')s='ენპასანი: პაიკმა გვერდით მდგომი პაიკი გავლით აიღო.';else if(T=='P')s=m.cp?'პაიკმა ირიბად აიღო — პაიკი ასე იღებს.':Math.abs(m.t-m.f)==16?'პაიკი პირველ სვლაზე ორი უჯრით წავიდა — ეს დასაშვებია.':'პაიკი ერთი უჯრით წავიდა წინ.';else if(T=='N')s='მხედარმა „ორი და ერთი“ ნახტომი გააკეთა.';else if(T=='K')s='მეფემ ერთი ნაბიჯი გადადგა.';else s=PN[T][0]+((m.f&7)!=(m.t&7)&&(m.f>>3)!=(m.t>>3)?' ირიბად':' სწორი ხაზით')+' გადავიდა.';
+if(m.cp&&m.fl!='e')s+=' აიღე მოწინააღმდეგის '+PN[U(m.cp)][0]+'.';if(m.pr)s+=' პაიკი '+PN[U(m.pr)][3]+' იქცა.';if(pa&&chk(pa,pa.turn))s+=' შახი!';return s}
+function hx(p0,m){const p=cl(p0),us=p.turn,th=op(us),T=U(m.pc),w=[],a=m.fl=='k'||m.fl=='q'?'გააკეთე როქი: მეფე '+sn(m.t)+'-ზე გადაიტანე.':PN[T][0]+' '+sn(m.f)+'-დან '+sn(m.t)+'-ზე გადაიტანე.';
+const was=T!='K'&&att(p,m.f,th)&&!att(p,m.f,us);let thr=false;if(!chk(p,us)){p.turn=th;const e=p.ep;p.ep=-1;thr=!!m1(p);p.turn=us;p.ep=e}
+mk(p,m);const n=lg(p).length,c=chk(p,th);if(!n&&c)w.push('ეს შამათია — ამ სვლით თამაშს მოიგებ!');else{
+if(m.cp){const fr=!att(p,m.t,th);w.push('მოწინააღმდეგის '+PN[U(m.cp)][1]+' აიღებ'+(fr?' — ის დაცული არ არის, ამიტომ ფიგურას უფასოდ მოიგებ.':V[U(m.cp)]>V[T]?' — ის შენს ფიგურაზე ძვირფასია, ასე რომ, გაცვლა მომგებიანია.':'.'))}
+if(m.pr)w.push('პაიკი ლაზიერად იქცევა — ეს ყველაზე ძლიერი ფიგურაა.');if(c)w.push('შახს გამოაცხადებ — მოწინააღმდეგეს ჯერ მეფის გადარჩენა მოუწევს.');if(m.fl=='k'||m.fl=='q')w.push('როქით მეფეს უსაფრთხო ადგილას დამალავ, ეტლს კი თამაშში ჩართავ.');
+if(thr&&!m1(p))w.push('მოწინააღმდეგე შამათს გიპირებდა — ეს სვლა ამ საფრთხეს აშორებს.');if(was&&!att(p,m.t,th))w.push('შენი '+PN[T][0]+' დაუცველი იყო და თავს ესხმოდნენ — ასე მას გადაარჩენ.');
+const tg2=ps(p,us).filter(x=>x.f==m.t&&x.cp&&x.fl!='e'&&U(x.cp)!='K'&&(V[U(x.cp)]>V[T]||!att(p,x.t,th)));if(tg2.length>1)w.push('ერთდროულად ორ ფიგურას დაესხმები — ორივეს გადარჩენას ვერ მოასწრებს.');else if(tg2.length)w.push('მოწინააღმდეგის '+PN[U(tg2[0].cp)][1]+' დაემუქრები.');
+if((T=='N'||T=='B')&&(m.f>>3)==(us=='w'?7:0))w.push('ფიგურას საწყისი ადგილიდან გამოიყვან და თამაშში ჩართავ — დასაწყისში ეს ძალიან მნიშვნელოვანია.');if([27,28,35,36].includes(m.t))w.push('ფიგურა დაფის ცენტრში დადგება — იქიდან ის ბევრ უჯრას აკონტროლებს.')}
+um(p);if(!w.length)w.push('კომპიუტერის ანგარიშით, ეს აქ საუკეთესო სვლაა: ფიგურა უკეთეს ადგილას დგება და შენ საფრთხეს არ გიქმნის.');return{a,w:w.slice(0,3)}}
+const LST=[
+{id:'in',t:'რა არის ჭადრაკი',r:'ჭადრაკში ორი მოთამაშეა. მიზანია მოწინააღმდეგის მეფის დაჭერა — შამათი.',a:'წარმოიდგინე ორი სამეფო, რომლებიც ერთმანეთს ებრძვიან. ვინც პირველი დაიჭერს მოწინააღმდეგის მეფეს, ის იგებს.',s:[
+['i','ჭადრაკი ორი მოთამაშის თამაშია. ერთს თეთრი ფიგურები ჰყავს, მეორეს — შავი. მოთამაშეები რიგრიგობით დადიან, თითო სვლით.','S',{ar:'e2e4'}],
+['i','თამაშის მიზანია მოწინააღმდეგის მეფის დაჭერა — ამას შამათი ჰქვია. მეფე ყველაზე მნიშვნელოვანი ფიგურაა.','S',{hl:'e1 e8'}],
+['t','დააჭირე თეთრ მეფეს.','S',{a:'e1',h:'მეფე ყველაზე მაღალი ფიგურაა, თავზე ჯვარი აქვს. თეთრი მეფე ქვედა რიგის შუაშია.'}],
+['c','ვინ აკეთებს პირველ სვლას?','S',{q:['თეთრები','შავები'],h:'პირველ სვლას ყოველთვის თეთრები აკეთებენ.'}]]},
+{id:'bd',t:'საჭადრაკო დაფა',r:'დაფაზე 64 უჯრაა. უჯრის სახელი: ჯერ ასო (სვეტი), მერე ციფრი (რიგი), მაგალითად e4.',a:'უჯრის სახელი მისამართს ჰგავს: ასო ქუჩაა, ციფრი — სახლის ნომერი.',s:[
+['i','დაფა 64 უჯრისგან შედგება: 8 რიგი და 8 სვეტი. რიგებს (ჰორიზონტალებს) ციფრებით აღნიშნავენ, სვეტებს (ვერტიკალებს) — ასოებით a-დან h-მდე.','',{hl:'a4 b4 c4 d4 e4 f4 g4 h4'}],
+['i','ყველა უჯრას თავისი სახელი აქვს: ჯერ ასო, მერე ციფრი. მონიშნული უჯრაა e4 — სვეტი e, რიგი 4. ირიბ ხაზს დიაგონალი ჰქვია.','',{hl:'e4'}],
+['t','დააჭირე უჯრას e4.','',{a:'e4',h:'ქვედა კიდეზე იპოვე ასო e, მარცხენა კიდეზე — ციფრი 4. სადაც ისინი ხვდებიან, ის უჯრაა e4.'}],
+['t','დააჭირე უჯრას d5.','',{a:'d5',h:'ქვედა კიდეზე იპოვე ასო d, მარცხენა კიდეზე — ციფრი 5.'}]]},
+{id:'fg',t:'თეთრი და შავი ფიგურები',r:'თითოეულ მოთამაშეს 16 ფიგურა ჰყავს: 8 პაიკი, 2 ეტლი, 2 მხედარი, 2 კუ, ლაზიერი და მეფე.',a:'ფიგურები ჯარს ჰგავს: მეფე — მთავარი, ლაზიერი — ყველაზე ძლიერი მეომარი, პაიკები — ჯარისკაცები.',s:[
+['i','ასე გამოიყურება ფიგურები. ზეპირად სწავლა არ გჭირდება — ფიგურაზე დაჭერისას მის სახელს და სვლას ყოველთვის გაჩვენებ.','',{gal:1}],
+['i','თითოეულ მოთამაშეს 16 ფიგურა ჰყავს. პაიკები მეორე რიგში დგანან, დანარჩენი ფიგურები — პირველში.','S',{}],
+['t','დააჭირე თეთრ ლაზიერს.','S',{a:'d1',h:'ლაზიერს თავზე გვირგვინი აქვს და მეფის გვერდით დგას.'}],
+['t','დააჭირე ნებისმიერ თეთრ მხედარს.','S',{a:'b1 g1',h:'მხედარი ცხენის თავს ჰგავს.'}]]},
+{id:'R',t:'ეტლი',r:RU.R,a:'ეტლი ლიფტივით მოძრაობს — ზემოთ-ქვემოთ, ან მატარებელივით — მარჯვნივ-მარცხნივ. ირიბად არასდროს.',ap:'Rb3',s:[
+['i','ეს ეტლია. ის სწორი ხაზებით დადის: წინ, უკან, მარჯვნივ და მარცხნივ — რამდენ უჯრასაც გინდა. წარმოიდგინე „+“ ნიშანი.','Rd4',{d:'d4'}],
+['m','ახლა შენ: გადაიტანე ეტლი ნებისმიერ მონიშნულ უჯრაზე.','Rd4',{g:'any'}],
+['i','ეტლი ფიგურებზე ვერ გადახტება: თუ გზაზე ფიგურა დგას, ეტლი მის წინ ჩერდება.','Rd4 Pd6 Pb4',{d:'d4'}],
+['s','შეაგროვე ყველა ვარსკვლავი ეტლით.','Ra1 Pa4',{st:'a3 e3 e7'}]]},
+{id:'B',t:'კუ',r:RU.B,a:'კუ მხოლოდ ირიბად დადის, როგორც „X“ ნიშანი, და ყოველთვის თავისი ფერის უჯრებზე რჩება.',ap:'Bf5',s:[
+['i','ეს კუა. ის ირიბად დადის — დიაგონალებით, რამდენ უჯრასაც გინდა. ეს კუ მუქ უჯრაზე დგას და მუდამ მუქ უჯრებზე ივლის.','Bd4',{d:'d4'}],
+['m','გადაიტანე კუ ნებისმიერ მონიშნულ უჯრაზე.','Bd4',{g:'any'}],
+['s','შეაგროვე ვარსკვლავები კუთი.','Bc1',{st:'e3 g5 d8'}],
+['c','შეუძლია თუ არა ამ კუს ღია ფერის უჯრაზე მოხვედრა?','Bd4',{q:['არა, ვერასდროს','კი'],h:'კუ ირიბად დადის, დიაგონალზე კი ყველა უჯრა ერთი ფერისაა.'}]]},
+{id:'Q',t:'ლაზიერი',r:RU.Q,a:'ლაზიერი = ეტლი + კუ. სადაც ეტლს ან კუს შეეძლებოდა სვლა, იქ ლაზიერსაც შეუძლია.',ap:'Qc6',s:[
+['i','ეს ლაზიერია — ყველაზე ძლიერი ფიგურა. ის ეტლივით და კუსავით დადის: სწორად და ირიბად, რამდენ უჯრასაც გინდა.','Qd4',{d:'d4'}],
+['m','გადაიტანე ლაზიერი ნებისმიერ მონიშნულ უჯრაზე.','Qd4',{g:'any'}],
+['s','შეაგროვე ვარსკვლავები ლაზიერით.','Qd1',{st:'h5 e8 a4'}]]},
+{id:'K',t:'მეფე',r:RU.K+' საფრთხის ქვეშ მყოფ უჯრაზე ვერ დადგება.',a:'მეფე ნელა დადის, თითო ნაბიჯით — ნებისმიერ მხარეს: წინ, უკან, გვერდზე და ირიბად.',ap:'Kb2',s:[
+['i','ეს მეფეა. ის ნებისმიერი მიმართულებით დადის, ოღონდ მხოლოდ ერთი უჯრით.','Ke4',{d:'e4'}],
+['s','მიიყვანე მეფე ვარსკვლავებამდე.','Ke1',{st:'e3 g4'}],
+['i','მეფე ვერ დადგება უჯრაზე, რომელსაც მოწინააღმდეგე უტევს. შავი ეტლი d სვეტს უტევს, ამიტომ მეფე იქ ვერ გადავა.','Ke4 rd8',{d:'e4'}],
+['m','გადაიტანე მეფე უსაფრთხო უჯრაზე.','Ke4 rd8',{g:'any'}]]},
+{id:'N',t:'მხედარი',r:RU.N,a:'დათვალე ასე: „ერთი, ორი — და გვერდზე“. მხედარი ყოველთვის სხვა ფერის უჯრაზე ხვდება.',ap:'Ne5',s:[
+['i','ეს მხედარია. ის ორ უჯრას სწორად გადის და ერთს — გვერდზე, თითქოს ქუჩის კუთხეში უხვევს. ის ერთადერთია, ვინც ფიგურებზე გადახტება.','Nd4',{d:'d4'}],
+['m','გადაიტანე მხედარი ნებისმიერ მონიშნულ უჯრაზე.','Nd4',{g:'any'}],
+['m','ახლა მონიშვნის გარეშე: გადაიტანე მხედარი იქ, სადაც მას სვლა შეუძლია.','Nd4',{g:'any',nd:1}],
+['s','შეაგროვე ვარსკვლავები მხედრით.','Ng1',{st:'f3 e5 c6'}]]},
+{id:'P',t:'პაიკი',r:RU.P,a:'პაიკი ჯარისკაცივითაა: მხოლოდ წინ მიდის და უკან არასდროს იხევს.',ap:'Pc2',s:[
+['i','ეს პაიკია. ის მხოლოდ წინ დადის, ერთი უჯრით. პირველ სვლაზე ორი უჯრითაც შეუძლია. უკან სვლა არ შეუძლია.','Pe2',{d:'e2'}],
+['m','გადაიტანე პაიკი ორი უჯრით წინ.','Pe2',{g:'to:e4',w:'ეს წესიერი სვლაა, მაგრამ ამჯერად სცადე ორი უჯრით — e4-ზე.'}],
+['i','თუ პაიკის წინ ფიგურა დგას, პაიკი ჩერდება — პირდაპირ წინ ის ვერ იღებს.','Pe4 pe5',{d:'e4'}],
+['s','მიიყვანე პაიკი ვარსკვლავამდე.','Pa2',{st:'a5'}]]},
+{id:'X',t:'აღება',r:'აღება: შენი ფიგურა მოწინააღმდეგის ფიგურის უჯრაზე გადადის და ის დაფიდან ქრება. პაიკი ირიბად იღებს.',a:'აღება ჩვეულებრივი სვლაა: ფიგურა ისე მიდის, როგორც ყოველთვის, ოღონდ მოწინააღმდეგის ფიგურის ადგილს იკავებს.',ap:'Bb2 nf6',s:[
+['i','აღება ნიშნავს: შენი ფიგურა მოწინააღმდეგის ფიგურის უჯრაზე გადადის, ის კი დაფიდან ქრება. ხშირად ამას „ჭამასაც“ ეძახიან.','Rd2 nd6',{d:'d2'}],
+['m','აიღე შავი მხედარი ეტლით.','Rd2 nd6',{g:'cap'}],
+['i','ყველა ფიგურა ისე იღებს, როგორც დადის. გამონაკლისი პაიკია: წინ დადის, მაგრამ ირიბად იღებს — ერთი უჯრით.','Pe4 pe5 nd5',{d:'e4'}],
+['m','აიღე შავი ფიგურა პაიკით.','Pe4 pe5 nd5',{g:'cap'}],
+['m','იპოვე ფიგურა, რომლის აღებაც შენს კუს შეუძლია, და აიღე.','Bc1 nf4 rb5',{g:'cap'}]]},
+{id:'C',t:'შახი',r:'შახი: მეფეს თავს ესხმიან. მეფე აუცილებლად უნდა გადაარჩინო: გაიქეცი, აიღე თავდამსხმელი ან შუაში ფიგურა ჩააყენე.',a:'შახი ნიშნავს: „მეფე საფრთხეშია!“ შეამოწმე, შეუძლია თუ არა მოწინააღმდეგის რომელიმე ფიგურას შემდეგ სვლაზე მეფემდე მისვლა.',ap:'Kg1 Re1 ke8',at:'b',s:[
+['i','შახი ნიშნავს, რომ მეფეს თავს ესხმიან. შავი მეფე შახშია — თეთრი ეტლი მას e სვეტით უტევს. შახის დროს მეფე აუცილებლად უნდა გადაარჩინო.','Kg1 Re1 ke8',{t:'b',ar:'e1e8'}],
+['m','გამოუცხადე შახი შავ მეფეს.','Ra1 Kg1 ke8',{g:'chk',w:'ეს სვლა შახი არ არის. ეტლი შავი მეფის ხაზზე დააყენე.'}],
+['m','შენს მეფეს შახი აქვს! გადაიყვანე ის უსაფრთხო უჯრაზე.','Ke1 re8 kg8',{g:'any'}],
+['m','ისევ შახია. ამჯერად აიღე თავდამსხმელი ეტლი.','Ke1 Nc3 re4 kg8',{g:'cap',w:'ეს სვლაც გადაარჩენს მეფეს, მაგრამ ამჯერად სცადე თავდამსხმელის აღება.'}],
+['m','დაბლოკე შახი: ჩააყენე კუ მეფესა და ეტლს შორის.','Ke1 Bc4 re8 kg8',{g:'blk',w:'ეს სვლაც გადაარჩენს მეფეს, მაგრამ ამჯერად კუთი დაბლოკე.'}]]},
+{id:'M',t:'შამათი',r:'შამათი: მეფე შახშია და გადარჩენა შეუძლებელია. ვინც შამათს გამოაცხადებს, ის იგებს.',a:'სამი კითხვა დაუსვი: შეუძლია მეფეს გაქცევა? შეიძლება თავდამსხმელის აღება? შეიძლება შახის დაბლოკვა? თუ სამივეზე პასუხია „არა“ — ეს შამათია.',ap:'kg8 pf7 pg7 ph7 Re8 Kg1',at:'b',s:[
+['i','შამათი არის შახი, რომლისგანაც თავის დაღწევა შეუძლებელია: მეფე ვერ გაიქცევა, თავდამსხმელს ვერ აიღებ და შახს ვერ დაბლოკავ.','kg8 pf7 pg7 ph7 Re8 Kg1',{t:'b'}],
+['m','გამოაცხადე შამათი ერთი სვლით!','kg8 pf7 pg7 ph7 Ra1 Kg1',{g:'mate',w:'ეს შამათი არ არის. შავ მეფეს საკუთარი პაიკები უკეტავს გზას — ეტლი ბოლო რიგზე გადაიტანე.'}],
+['m','ახლა ლაზიერით გამოაცხადე შამათი.','kh8 Kh6 Qb7',{g:'mate',w:'ეს შამათი არ არის. ლაზიერი მეფესთან მიიტანე, იქ, სადაც მას შენი მეფე იცავს.'}],
+['c','ეს შამათია?','kg8 pf7 pg7 ph7 rd8 Re8 Kg1',{t:'b',q:['არა — შავ ეტლს თეთრი ეტლის აღება შეუძლია','კი'],h:'შეამოწმე, შეუძლია თუ არა შავ ფიგურას თავდამსხმელის აღება.'}]]},
+{id:'T',t:'პატი',r:'პატი: სვლის რიგი შენია, მეფე შახში არ არის, მაგრამ წესიერი სვლა არ გაქვს. პატი ფრეა.',a:'შამათი: მეფე შახშია და სვლა არ აქვს — წაგება. პატი: მეფე შახში არ არის, მაგრამ სვლა მაინც არ აქვს — ფრე.',ap:'kh8 Qg6 Kf7',at:'b',s:[
+['i','პატი ხდება, როცა სვლის რიგი შენია, მეფე შახში არ გყავს, მაგრამ არცერთი წესიერი სვლა არ გაქვს. პატი ფრეა — არავინ იგებს. აქ შავ მეფეს შახი არ აქვს, მაგრამ ყველა მეზობელ უჯრას თეთრები უტევენ.','kh8 Qg6 Kf7',{t:'b',hl:'g8 g7 h7'}],
+['c','შამათია თუ პატი?','kh8 Qg7 Kf6',{t:'b',q:['შამათი','პატი'],h:'შავი მეფე შახშია და გაქცევა არ შეუძლია — ეს შამათია.'}],
+['c','შამათია თუ პატი?','kh8 Qg6 Kf7',{t:'b',q:['პატი','შამათი'],h:'შავ მეფეს შახი არ აქვს, მაგრამ სვლაც არ აქვს — ეს პატია.'}],
+['m','გამოაცხადე შამათი და არ დაუშვა პატი!','kh8 Kf6 Qg1',{g:'mate',w:'ეს შამათი არ არის. ლაზიერი იქ დააყენე, სადაც მას შენი მეფე იცავს.'}]]},
+{id:'O',t:'როქი',r:'როქი: მეფე ეტლისკენ ორ უჯრას გადადის, ეტლი კი მის მეორე მხარეს დგება. მეფე და ეტლი ჯერ ადგილიდან დაძრული არ უნდა იყოს.',a:'როქი სახლში შესვლას ჰგავს: მეფე ორი ნაბიჯით კუთხისკენ მიდის, ეტლი კი მის გვერდით დგება და კარს უკეტავს.',ap:'Ke1 Rh1',ac:'K',s:[
+['i','როქი განსაკუთრებული სვლაა: ერთად მოძრაობს მეფე და ეტლი. მეფე ეტლისკენ ორ უჯრას გადადის, ეტლი კი მეფეს გადაახტება და გვერდით დაუდგება. ასე მეფე უსაფრთხოდ იმალება.','Ke1 Rh1 Pf2 Pg2 Ph2',{c:'K',ar:'e1g1 h1f1'}],
+['m','გააკეთე როქი: მეფე ორი უჯრით მარჯვნივ, ეტლისკენ გადაიტანე.','Ke1 Rh1 Pf2 Pg2 Ph2',{c:'K',g:'cas',w:'ეს წესიერი სვლაა, მაგრამ ამჯერად როქი სცადე: მეფე g1-ზე გადაიტანე.'}],
+['i','როქის წესები: მეფე და ეტლი ჯერ არ უნდა იყოს დაძრული; მათ შორის ფიგურა არ უნდა იდგეს; მეფე შახში არ უნდა იყოს და შეტევის ქვეშ მყოფ უჯრაზე არ უნდა გაიაროს.','Ke1 Ra1 Rh1',{c:'KQ',ar:'e1c1 a1d1'}],
+['c','შეიძლება აქ როქი?','Ke1 Rh1 bc4',{c:'K',q:['არა — მეფე გაივლიდა f1-ზე, რომელსაც შავი კუ უტევს','კი'],h:'შავი კუ f1 უჯრას უტევს. როქის დროს მეფე იქ გაივლიდა — ეს აკრძალულია.'}]]},
+{id:'Z',t:'პაიკის გარდაქმნა',r:'ბოლო რიგამდე მისული პაიკი სხვა ფიგურად იქცევა — ჩვეულებრივ ლაზიერად.',a:'პაიკი ბოლო რიგზე „იზრდება“: შეგიძლია აირჩიო ლაზიერი, ეტლი, კუ ან მხედარი. ლაზიერი ყველაზე ძლიერია.',ap:'Pe7',s:[
+['i','როცა პაიკი დაფის ბოლო რიგს მიაღწევს, ის სხვა ფიგურად იქცევა: ლაზიერად, ეტლად, კუდ ან მხედრად. თითქმის ყოველთვის ლაზიერს ირჩევენ.','Pe7',{ar:'e7e8'}],
+['m','მიიყვანე პაიკი ბოლო რიგამდე და აირჩიე ლაზიერი.','Pe7',{g:'prq',w:'ასეც შეიძლება, მაგრამ ლაზიერი ყველაზე ძლიერია. სცადე თავიდან და აირჩიე ლაზიერი.'}],
+['m','პაიკს ბოლო რიგზე აღებითაც შეუძლია მისვლა. აიღე შავი ეტლი და პაიკი ლაზიერად გადააქციე.','Pg7 bg8 rh8',{g:'prq',w:'ასეც შეიძლება, მაგრამ აირჩიე ლაზიერი.'}]]},
+{id:'E',t:'ენპასანი',r:'ენპასანი (გავლით აღება): თუ მოწინააღმდეგის პაიკი ორი უჯრით წაიწევს და შენი პაიკის გვერდით დადგება, შეგიძლია ის ირიბად აიღო — მხოლოდ მაშინვე.',a:'შენი პაიკი ისე იღებს, თითქოს მოწინააღმდეგის პაიკმა მხოლოდ ერთი უჯრით იარა.',ap:'Pe5 pd5',ae:'d6',s:[
+['i','ენპასანი (ანუ გავლით აღება) პაიკის იშვიათი სვლაა. შავმა პაიკმა ახლახან d7-დან d5-ზე ორი უჯრით იარა. შენს პაიკს შეუძლია ის აიღოს d6-ზე გადასვლით. ეს მხოლოდ მაშინვე, მომდევნო სვლაზე შეიძლება.','Pe5 pd5',{ep:'d6',ls:'d7d5',ar:'e5d6'}],
+['m','აიღე შავი პაიკი ენპასანით.','Pe5 pd5',{ep:'d6',ls:'d7d5',g:'ep',w:'ეს წესიერი სვლაა, მაგრამ ამჯერად ენპასანი სცადე: პაიკი d6-ზე გადაიტანე.'}]]},
+{id:'G',t:'თამაშის დაწყება და დასრულება',r:'თამაშს თეთრები იწყებენ. შამათი — მოგება. პატი, მხოლოდ მეფეები ან სამჯერ განმეორებული პოზიცია — ფრე.',a:'თამაში სამნაირად მთავრდება: მოგებით, წაგებით ან ფრეთი.',ap:'Ke4 kc6',s:[
+['i','თამაში საწყისი პოზიციიდან იწყება, პირველ სვლას თეთრები აკეთებენ. მოგება — როცა შამათს გამოაცხადებ. წაგება — როცა შამათს მიიღებ ან დანებდები.','S',{}],
+['i','ფრე (არავინ იგებს): პატის დროს; როცა შამათისთვის საკმარისი ფიგურები აღარავის დარჩა, მაგალითად, მხოლოდ ორი მეფე; ან როცა ერთი და იგივე პოზიცია სამჯერ განმეორდება.','Ke4 kc6',{}],
+['c','დაფაზე მხოლოდ ორი მეფე დარჩა. რა ხდება?','Ke4 kc6',{q:['ფრე — შამათი შეუძლებელია','თეთრები იგებენ'],h:'მარტო მეფე შამათს ვერ გამოაცხადებს, ამიტომ ეს ფრეა.'}],
+['m','შენი პირველი სვლა! გააკეთე ნებისმიერი სვლა.','S',{g:'any'}]]}];
+const GLO=[['უჯრა','დაფის ერთი კვადრატი. თითოეულს სახელი აქვს, მაგალითად e4.'],['ჰორიზონტალი','უჯრების რიგი მარცხნიდან მარჯვნივ (ციფრი 1–8).'],['ვერტიკალი','უჯრების სვეტი ქვემოდან ზემოთ (ასო a–h).'],['დიაგონალი','ირიბი ხაზი ერთი ფერის უჯრებზე.'],['სვლა','ფიგურის გადატანა ერთი უჯრიდან მეორეზე.'],['აღება','მოწინააღმდეგის ფიგურის დაფიდან მოშორება. ზოგი ამას „ჭამას“ ეძახის.'],['შახი','მეფეს თავს ესხმიან — ის აუცილებლად უნდა გადაარჩინო.'],['შამათი','შახი, რომლისგანაც თავის დაღწევა შეუძლებელია. ვინც შამათს გამოაცხადებს, ის იგებს.'],['პატი','სვლის რიგი შენია, მეფე შახში არ არის, მაგრამ სვლა არ გაქვს. ეს ფრეა.'],['ფრე','თამაშის შედეგი, როცა არავინ იგებს.'],['როქი','მეფისა და ეტლის ერთდროული სვლა მეფის დასამალად.'],['პაიკის გარდაქმნა','ბოლო რიგამდე მისული პაიკი სხვა ფიგურად იქცევა.'],['ენპასანი','გავლით აღება: პაიკი იღებს გვერდით მდგომ პაიკს, რომელმაც ახლახან ორი უჯრით იარა.'],['მინიშნება','კომპიუტერის რჩევა: რომელი სვლაა კარგი და რატომ.']];
+const AC=[['l1','პირველი ნაბიჯი','გაიარე პირველი გაკვეთილი'],['pc','ფიგურების მცოდნე','ისწავლე ყველა ფიგურის სვლა'],['all','წესების მცოდნე','გაიარე ყველა გაკვეთილი'],['e10','ბეჯითი მოსწავლე','10 სწორი სავარჯიშო'],['e50','ვარჯიშის ჩემპიონი','50 სწორი სავარჯიშო'],['g1','პირველი თამაში','დაასრულე თამაში'],['w1','პირველი გამარჯვება','მოუგე დამწყებ კომპიუტერს'],['w2','საშუალოს დამარცხება','მოუგე საშუალო კომპიუტერს'],['w3','ძლიერის დამარცხება','მოუგე ძლიერ კომპიუტერს'],['d1','პირველი ვარჯიში','დაასრულე დღის ვარჯიში'],['d3','სამი დღე ზედიზედ','ივარჯიშე სამი დღე ზედიზედ']];
+const LV=['დამწყები','საშუალო','ძლიერი'],LD=['მარტივი მოწინააღმდეგე, ხშირად ცდება','უფრო რთული მოწინააღმდეგე','გამოცდილი მოწინააღმდეგე'],PR=['ყოჩაღ!','შესანიშნავია!','სწორია!','მშვენიერია!','ზუსტად ასეა!'];
+const GM={gmate:'გამოტოვებული შამათი',gallow:'მეფის დაუცველობა',gmiss:'გამოტოვებული აღება',ghang:'დაუცველი ფიგურა',gweak:'სუსტი სვლა თამაშში'};
+const A=document.getElementById('cz'),TZ=document.getElementById('tz'),HB=document.getElementById('hb'),HT=document.getElementById('ht');
+let S={L:{},cur:null,ok:0,bad:0,mi:{},gm:[],ach:{},dy:{},sk:{l:-1,n:0},game:null,hn:0};const KY='chess-ka-1';let CAN=false,QT=0,SCR=0;
+try{const x=localStorage.getItem(KY);CAN=true;if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const sv=()=>{try{localStorage.setItem(KY,JSON.stringify(S));CAN=true}catch(e){CAN=false}};
+const LS=id=>LST.find(l=>l.id==id),dn=id=>!!(S.L[id]&&S.L[id].d),nextL=()=>LST.find(l=>!dn(l.id)),dueL=()=>LST.filter(l=>dn(l.id)&&S.L[l.id].u<=day()).map(l=>l.id);
+let ACT={},SE=null,ST=null,BD=null,G=null;
+const h=x=>{SCR++;A.innerHTML=x;window.scrollTo(0,0)},top=t=>{HT.textContent=t;HB.style.visibility='visible';return''};
+const say=(t,c)=>{const e=document.getElementById('fb');if(e){e.style.display='';e.className='fb'+(c?' '+c:'');e.innerHTML=t}};
+const toast=t=>{if(QT)return;TZ.innerHTML='<div class="fb ok">'+t+'</div>';clearTimeout(toast.k);toast.k=setTimeout(()=>{TZ.innerHTML=''},2600)};
+const GA={home:()=>home(),ls:()=>lst(),dy:()=>daily(),pl:()=>play(),pg:()=>prog(),gl:()=>glo(),ts:()=>tests()};
+A.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a]||GA[b.dataset.a];if(f)f(b.dataset.v,b)});
+HB.addEventListener('click',()=>home());document.addEventListener('visibilitychange',()=>{if(document.hidden)sv()});window.addEventListener('pagehide',sv);
+function Board(host){const B={pos:null,flip:false,sel:-1,ts:[],mk:{},dots:true,keep:false,pick:()=>false,tg:()=>[],mv:null,tap:null,onSel:null},w=document.createElement('div');w.className='bw';const g=document.createElement('div');g.className='bd';w.appendChild(g);const E=[];for(let i=0;i<64;i++){const d=document.createElement('div');g.appendChild(d);E.push(d)}
+const sg=document.createElementNS('http://www.w3.org/2000/svg','svg');sg.setAttribute('viewBox','0 0 8 8');sg.setAttribute('class','ar');w.appendChild(sg);const gh=document.createElement('div');gh.className='gh';w.appendChild(gh);host.appendChild(w);
+const at=d=>B.flip?63-d:d,xy=s=>{const d=at(s);return[(d&7)+.5,(d>>3)+.5]};
+B.render=()=>{const p=B.pos,m=B.mk,has=(a,s)=>a&&a.includes(s);let ck=-1;if(p){const k=p.turn=='w'?p.kw:p.kb;if(k>=0&&att(p,k,op(p.turn)))ck=k}
+for(let d=0;d<64;d++){const s=at(d),r=s>>3,c=s&7,pc=p&&p.b[s];let k='s '+((r+c)&1?'dk':'lt');if(has(m.ls,s))k+=' ls';if(has(m.hl,s))k+=' hl';if(has(m.hn,s))k+=' hn';if(has(m.gd,s))k+=' gd';if(B.sel==s)k+=' sl';if(m.bad==s)k+=' bad';if(s==ck)k+=' ck';if(B.dots&&B.ts.includes(s)||has(m.dt,s))k+=pc?' cp':' dt';E[d].className=k;
+E[d].innerHTML=(pc?pcH(pc):has(m.st,s)?'<span class="st">★</span>':'')+((d&7)==0?'<i class="c1">'+(8-r)+'</i>':'')+((d>>3)==7?'<i class="c2">'+F[c]+'</i>':'')}
+sg.innerHTML=(m.ar||[]).map(([f,t,col])=>{const[a,b]=xy(f),[x,y]=xy(t),L=Math.hypot(x-a,y-b)||1,ux=(x-a)/L,uy=(y-b)/L,bx=x-ux*.45,by=y-uy*.45,cc=col||'rgba(255,140,0,.85)';return'<line x1="'+a+'" y1="'+b+'" x2="'+bx+'" y2="'+by+'" stroke="'+cc+'" stroke-width=".18" stroke-linecap="round"/><polygon points="'+(x-ux*.1)+','+(y-uy*.1)+' '+(bx-uy*.25)+','+(by+ux*.25)+' '+(bx+uy*.25)+','+(by-ux*.25)+'" fill="'+cc+'"/>'}).join('')};
+B.select=(s,q)=>{B.sel=s;B.ts=s>=0?B.tg(s):[];B.render();if(s>=0&&B.onSel&&!q)B.onSel(s)};
+B.flash=s=>{B.mk.bad=s;B.render();setTimeout(()=>{B.mk.bad=-1;B.render()},500)};
+B.promo=(wh,cb)=>{const d=document.createElement('div');d.className='pr';d.innerHTML='QRBN'.split('').map(q=>'<button type="button" data-q="'+q+'">'+pcH(wh?q:q.toLowerCase())+PN[q][0]+'</button>').join('');w.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('button');d.remove();if(b)cb(b.dataset.q);else B.render()})};
+const sq=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return x<0||y<0||x>=r.width||y>=r.height?-1:at(Math.floor(y*8/r.height)*8+Math.floor(x*8/r.width))};let D=null;
+g.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button!==0)return;const s=sq(e);if(s<0)return;e.preventDefault();const pc=B.pos&&B.pos.b[s];if(pc&&B.pick(s)){const re=B.sel==s;if(!re)B.select(s);D={s,x:e.clientX,y:e.clientY,on:0,re,id:e.pointerId};if(e.pointerType=='mouse')try{g.setPointerCapture(e.pointerId)}catch(_){}return}if(B.sel>=0&&B.mv){B.mv(B.sel,s);return}if(B.tap)B.tap(s)});
+g.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;if(!D.on&&dx*dx+dy*dy>100){D.on=1;gh.innerHTML=pcH(B.pos.b[D.s]);gh.style.display='block';E[at(D.s)].classList.add('lf')}if(D.on){const r=w.getBoundingClientRect();gh.style.left=e.clientX-r.left+'px';gh.style.top=e.clientY-r.top+'px'}});
+g.addEventListener('pointerup',e=>{if(!D||e.pointerId!==D.id)return;const d=D;D=null;gh.style.display='none';if(d.on){const s=sq(e);if(s>=0&&s!=d.s&&B.mv)B.mv(d.s,s);else B.render()}else if(d.re&&!B.keep)B.select(-1)});
+g.addEventListener('pointercancel',()=>{if(D){D=null;gh.style.display='none';B.render()}});return B}
+function gok(P,m,g){mk(P,m);const n=lg(P).length,c=chk(P,P.turn),[k,a]=g.split(':'),r={any:1,to:sn(m.t)==a,cap:!!m.cp,chk:c,mate:c&&!n,cas:m.fl=='k'||m.fl=='q',prq:!!m.pr&&U(m.pr)=='Q',ep:m.fl=='e',blk:U(m.pc)!='K'&&!m.cp}[k];um(P);return[!!r,!n&&!c]}
+function run(se){SE=se;SE.err=0;step()}
+function openL(id,i){const l=LS(id);run({m:'L',id,ti:l.t,s:l.s,i:i||0})}
+function review(id,dk){const l=LS(id),f=l.ap?l.ap.split(' ')[0].slice(1):null;run({m:'R',id,dk,ti:'გამეორება: '+l.t,i:0,s:[['i','შეგახსენებ: '+l.r,l.ap||'',{t:l.at,c:l.ac,ep:l.ae,d:f}],...l.s.filter(s=>s[0]!='i').slice(0,3)]})}
+function step(){const s=SE.s[SE.i],[k,x,p,o0]=s,o=o0||{};ST={k,o,tr:0,done:k=='i',alt:0,tp:s.tp||SE.id};if(SE.m=='L'){S.cur={id:SE.id,i:SE.i};sv()}
+h(top(SE.ti)+'<div class="dots">'+SE.s.map((_,j)=>'<i class="'+(j<=SE.i?'on':'')+'"></i>').join('')+'</div>'+(s.rm?'<div class="cd m">შეგახსენებ: '+s.rm+'</div>':'')+'<div class="cd">'+x+'</div>'+(o.gal?'<div class="gal">'+'KQRBNP'.split('').map(t=>'<div>'+pcH(t)+PN[t][0]+'</div>').join('')+'</div>':'<div id="bh"></div>')+(k=='c'?'<div id="ch"></div>':'')+'<div id="fb" class="fb" style="display:none"></div><div id="al"></div><div class="r">'+(k=='i'?'':'<button class="b" data-a="rs">თავიდან</button>')+'<button class="b p" id="nx" data-a="nx" '+(k=='i'?'':'disabled')+'>შემდეგი →</button></div>');
+ACT={nx:()=>{if(!ST.done)return;SE.i++;SE.i<SE.s.length?step():fin()},rs:()=>step(),ch:(v,b)=>{if(ST.done)return;if(v=='0'){b.classList.add('okb');win(o.h)}else{b.classList.add('nob');A.querySelector('[data-a=ch][data-v="0"]').classList.add('okb');bad(o.h)}}};
+if(!o.gal){const P=pos(p,o);ST.p=P;BD=Board(document.getElementById('bh'));BD.pos=P;const q=a=>a.split(' ').map(si),M={};if(o.hl)M.hl=q(o.hl);if(o.ar)M.ar=o.ar.split(' ').map(a=>[si(a.slice(0,2)),si(a.slice(2))]);if(o.ls)M.ls=[si(o.ls.slice(0,2)),si(o.ls.slice(2))];if(o.d){const f=si(o.d);M.dt=lg(P).filter(m=>m.f==f).map(m=>m.t)}if(o.sm)M.st=[si(o.sm)];if(k=='s')M.st=ST.st=q(o.st);BD.mk=M;
+if(k=='m'||k=='s'){ST.cur=k=='s'?si(p.split(' ')[0].slice(1)):-1;BD.dots=!o.nd;BD.pick=s=>!ST.done&&(k=='s'?s==ST.cur:!!P.b[s]&&iw(P.b[s]));BD.tg=s=>tg(P,s);BD.mv=exMove;BD.onSel=s=>say(PN[U(P.b[s])][0]+': '+RU[U(P.b[s])],'');
+BD.tap=s=>{if(ST.done)return;const y=P.b[s];if(k=='s'){if(y&&iw(y))say('ამ სავარჯიშოში მხოლოდ '+PN[U(P.b[ST.cur])][1]+' ამოძრავებ.','');else exMove(ST.cur,s)}else say(y&&!iw(y)?'ეს მოწინააღმდეგის ფიგურაა — შენ თეთრებით თამაშობ.':'ჯერ შენს ფიგურას დააჭირე, მერე — უჯრას, სადაც გადატანა გინდა.','')}}
+if(k=='t')BD.tap=s=>{if(ST.done)return;const a=o.a.split(' ').map(si);if(a.includes(s)){BD.mk.gd=[s];BD.render();win(o.h)}else{BD.mk.gd=a;BD.flash(s);bad(o.h)}};BD.render();
+if(k=='s'){BD.keep=true;BD.select(ST.cur)}else if(k=='m'){const ws=[];P.b.forEach((y,i)=>{if(y&&iw(y))ws.push(i)});if(ws.length==1){BD.keep=true;BD.select(ws[0])}}}
+if(k=='c'){const ix=o.q.map((_,i)=>i).sort(()=>Math.random()-.5);document.getElementById('ch').innerHTML=ix.map(i=>'<button class="b" data-a="ch" data-v="'+i+'">'+o.q[i]+'</button>').join('')}}
+function win(t){ST.done=true;S.ok++;say(pk(PR)+' '+(t||''),'ok');const n=document.getElementById('nx');if(n)n.disabled=false;ach();sv()}
+function bad(t){ST.tr++;S.bad++;S.mi[ST.tp]=(S.mi[ST.tp]||0)+1;SE.err++;say('არა უშავს! '+t,'no');if(ST.tr>=2&&!ST.alt)alt();sv()}
+function alt(){ST.alt=1;const l=LS(ST.tp);if(!l)return;const el=document.getElementById('al');el.innerHTML='<div class="cd"><b>ავუხსნათ სხვანაირად:</b> '+l.a+'</div>'+(l.ap?'<div id="ab" style="max-width:240px;margin:auto"></div>':'');if(l.ap){const P=pos(l.ap,{t:l.at,c:l.ac,ep:l.ae}),b=Board(document.getElementById('ab')),f=si(l.ap.split(' ')[0].slice(1));b.pos=P;b.mk={dt:lg(P).filter(m=>m.f==f).map(m=>m.t)};b.render()}}
+function exMove(f,t){if(ST.done)return;const P=ST.p,y=P.b[t];if(ST.k=='s'&&y&&iw(y)){say('ამ სავარჯიშოში მხოლოდ '+PN[U(P.b[ST.cur])][1]+' ამოძრავებ.','');return}const ms=lg(P).filter(m=>m.f==f&&m.t==t);if(!ms.length){BD.mk.gd=tg(P,f);BD.flash(t);bad(wi(P,f,t));return}if(ms.length>1)BD.promo(1,q=>exDo(ms.find(m=>U(m.pr)==q)));else exDo(ms[0])}
+function exDo(m){const P=ST.p,o=ST.o,g=o.g||'any';BD.mk.gd=null;BD.mk.ar=null;
+if(ST.k=='s'){mk(P,m);P.turn='w';P.ep=-1;ST.cur=m.t;BD.mk.ls=[m.f,m.t];const i=ST.st.indexOf(m.t);if(i>=0)ST.st.splice(i,1);const x=(i>=0?'★ ':'')+me(m);if(ST.st.length){BD.select(m.t,1);say(x+' კიდევ '+ST.st.length+' ვარსკვლავი დარჩა.','')}else{BD.sel=-1;BD.ts=[];BD.render();win(x+' ყველა ვარსკვლავი შეაგროვე!')}return}
+BD.sel=-1;BD.ts=[];const[ok,st]=gok(P,m,g);if(ok){mk(P,m);BD.mk.ls=[m.f,m.t];BD.render();win(me(m,P))}else{const s=lg(P).find(x=>gok(P,x,g)[0]);if(s)BD.mk.ar=[[s.f,s.t,'rgba(30,170,70,.9)']];if(BD.keep)BD.select(m.f,1);else BD.render();bad(st?'ეს პატია — ფრე! შავს სვლა აღარ აქვს, თუმცა შახიც არ აქვს. სცადე სხვა სვლა.':o.w||'ეს წესიერი სვლაა, მაგრამ დავალება სხვაა.')}}
+function fin(){const id=SE.id,good=!SE.err;if(SE.m=='L'){if(!dn(id))S.L[id]={d:1,b:1,u:day()+1};S.cur=null}
+if(SE.m=='R'){const r=S.L[id]||{d:1,b:0};r.b=good?Math.min((r.b||0)+1,5):1;r.u=day()+[0,1,2,4,8,16][r.b];S.L[id]=r}
+if(SE.dk){S.dy[SE.dk]=1;dyChk()}ach();sv();const nl=nextL();
+h(top(SE.ti)+'<div class="cd" style="text-align:center"><div style="font-size:40px;color:#f5b301">★</div><b>'+(SE.m=='L'?'გაკვეთილი დასრულდა!':SE.m=='R'?'გამეორება დასრულდა!':'ვარჯიში დასრულდა!')+'</b><br>'+(good?'შეცდომების გარეშე — შესანიშნავია!':'შეცდომებზე ვსწავლობთ. ამ თემას მალე კიდევ გავიმეორებთ.')+'</div>'+(SE.dk?'<button class="b p" data-a="dy">ვარჯიშზე დაბრუნება</button>':nl?'<button class="b p" data-a="lo" data-v="'+nl.id+'">შემდეგი გაკვეთილი: '+nl.t+'</button>':'<button class="b p" data-a="pl">ითამაშე კომპიუტერთან</button>')+'<button class="b" data-a="home">მთავარი</button>');ACT={lo:v=>openL(v)}}
+function dr(id){const l=LS(id);let st=null;for(let n=0;n<60&&!st;n++){
+if('RBQKN'.includes(id)){const s=rn(64),P=pos(id+sn(s)),t=pk(lg(P)).t;st=['m','გადაიტანე '+PN[id][0]+' ვარსკვლავზე.',id+sn(s),{g:'to:'+sn(t),sm:sn(t),nd:1}]}
+else if(id=='P'){const f=F[rn(8)],r=2+rn(4);st=['m','გადაიტანე პაიკი ვარსკვლავზე.','P'+f+r,{g:'to:'+f+(r+1),sm:f+(r+1),nd:1}]}
+else if(id=='bd'){const s=sn(rn(64));st=['t','დააჭირე უჯრას '+s+'.','',{a:s,h:'ქვედა კიდეზე იპოვე ასო '+s[0]+', მარცხენა კიდეზე — ციფრი '+s[1]+'.'}]}
+else if(id=='X'||id=='C'){const T=pk(['R','B','Q','N']),a=rn(64),u=[a];let q=T+sn(a);const ad=c=>{let x;do x=rn(64);while(u.includes(x)||(c=='p'&&(x<8||x>55)));u.push(x);q+=' '+c+sn(x)};if(id=='X'){ad('p');ad('n');ad('p')}else ad('k');const P=pos(q),ms=lg(P);
+if(id=='X'&&ms.some(m=>m.cp))st=['m','აიღე შავი ფიგურა.',q,{g:'cap'}];if(id=='C'&&!chk(P,'b')&&ms.some(m=>gok(P,m,'chk')[0]))st=['m','გამოუცხადე შახი შავ მეფეს.',q,{g:'chk'}]}
+else if(id=='M')st=['m','გამოაცხადე შამათი ერთი სვლით!',pk(['kg8 pf7 pg7 ph7 Ra1 Kg1','kh8 Kh6 Qb7','kd8 Ra7 Rh1 Kc1','kh8 Kf6 Qg1','ka8 Kb6 Qd1']),{g:'mate'}];
+else st=pk(l.s.filter(s=>s[0]!='i'))}if(!st)st=pk(l.s.filter(s=>s[0]!='i'));return Object.assign([...st],{rm:l.r,tp:id})}
+function drills(n,dk,ids){const pool=ids||LST.filter(l=>dn(l.id)).map(l=>l.id),w=pool.flatMap(id=>Array(1+Math.min(4,S.mi[id]||0)).fill(id)),s=[];for(let i=0;i<n;i++)s.push(dr(pk(w)));run({m:'D',id:pool[0],dk,ti:'სავარჯიშოები',s,i:0})}
+function dyChk(){if(S.dy.av&&S.dy.av.every(k=>S.dy[k])&&!S.dy.all){S.dy.all=1;if(S.sk.l!=day()){S.sk.n=S.sk.l==day()-1?S.sk.n+1:1;S.sk.l=day()}}}
+function ach(){const a=k=>{if(!S.ach[k]){S.ach[k]=day();toast('ახალი მიღწევა: '+AC.find(x=>x[0]==k)[1])}};if(LST.some(l=>dn(l.id)))a('l1');if('RBQKNP'.split('').every(dn))a('pc');if(LST.every(l=>dn(l.id)))a('all');if(S.ok>=10)a('e10');if(S.ok>=50)a('e50');if(S.gm.length)a('g1');[1,2,3].forEach(l=>{if(S.gm.some(x=>x.r=='w'&&x.l==l&&!x.v))a('w'+l)});if(S.dy.all)a('d1');if(S.sk.n>=3)a('d3')}
+function home(){SE=null;const nl=nextL(),du=dueL(),k=LST.filter(l=>dn(l.id)).length,nx=S.cur&&LS(S.cur.id)?'გააგრძელე გაკვეთილი: '+LS(S.cur.id).t:du.length?'დღეს გასამეორებელია: '+du.map(x=>LS(x).t).join(', '):nl?'შემდეგი გაკვეთილი: '+nl.t:'ყველა გაკვეთილი ნასწავლია — ითამაშე კომპიუტერთან!';
+h('<div class="t">'+pcH('N')+'<div style="flex:1"><div>ნასწავლია '+k+' / '+LST.length+' გაკვეთილი</div><div class="bar"><i style="width:'+Math.round(k/LST.length*100)+'%"></i></div></div></div>'+(navigator.standalone===false?'<div class="fb">რჩევა: დააჭირე ბრაუზერის გაზიარების ღილაკს (კვადრატი ზემოთ ისრით) და აირჩიე „მთავარ ეკრანზე დამატება“. ასე აპლიკაცია ცალკე ხატულით გაიხსნება და პროგრესი უკეთ შეინახება.</div>':'')+'<div class="cd"><b>რა გავაკეთოთ ახლა?</b><br>'+nx+'</div><button class="b p" data-a="co">სწავლის გაგრძელება</button><button class="b" data-a="ls">ახალი გაკვეთილი</button><button class="b" data-a="dy">ვარჯიში'+(S.dy.d==day()&&S.dy.all?' — დღეს შესრულებულია':' — დღის 5–10 წუთი')+'</button><button class="b" data-a="pl">კომპიუტერთან თამაში</button><button class="b" data-a="pg">ჩემი პროგრესი</button><button class="k" data-a="gl">ლექსიკონი</button>');
+HT.textContent='ჭადრაკი ნულიდან';HB.style.visibility='hidden';
+ACT={co:()=>{if(S.cur&&LS(S.cur.id))return openL(S.cur.id,S.cur.i);const d=dueL();if(d.length)return review(d[0]);const n=nextL();n?openL(n.id):play()}}}
+function lst(){h(top('გაკვეთილები')+'<div class="m">ყოველი გაკვეთილი წინას გავლის შემდეგ იხსნება.</div>'+LST.map((l,i)=>{const d=dn(l.id),o=i==0||dn(LST[i-1].id)||d;return'<button class="b'+(!d&&o?' p':'')+'" data-a="lo" data-v="'+l.id+'" '+(o?'':'disabled')+'>'+(d?'✓ ':(i+1)+'. ')+l.t+'</button>'}).join(''));ACT={lo:v=>openL(v)}}
+function daily(){const d=day();if(S.dy.d!=d)S.dy={d};const done=LST.filter(l=>dn(l.id));if(!S.dy.rv&&done.length)S.dy.rv=dueL()[0]||pk(done).id;const nl=nextL();
+const it=[['rv','გაიმეორე ძველი გაკვეთილი'+(S.dy.rv?': '+LS(S.dy.rv).t:''),!S.dy.rv],['ex','სამი მოკლე სავარჯიშო',!done.length],['nw','ახალი პატარა გაკვეთილი'+(nl?': '+nl.t:''),!nl],['gm','მოკლე თამაში: „პაიკების ომი“'+(dn('P')?'':' (პაიკის გაკვეთილის შემდეგ)'),!dn('P')]];S.dy.av=it.filter(x=>!x[2]).map(x=>x[0]);sv();
+h(top('დღის ვარჯიში')+'<div class="cd">5–10 წუთი. შეგიძლია ნებისმიერ დროს შეწყვიტო — ნაწილის გაკეთებაც კარგია.</div>'+(done.length?'':'<div class="fb">ჯერ პირველი გაკვეთილი გაიარე — მერე აქ გამეორებაც გამოჩნდება.</div>')+it.map(([k,t,x],i)=>'<button class="b'+(S.dy[k]?'':' p')+'" data-a="d'+k+'" '+(x?'disabled':'')+'>'+(S.dy[k]?'✓ ':(i+1)+'. ')+t+'</button>').join('')+(S.dy.all?'<div class="fb ok">დღევანდელი ვარჯიში შესრულებულია! ზედიზედ: '+S.sk.n+' დღე.</div>':''));
+ACT={drv:()=>review(S.dy.rv,'rv'),dex:()=>drills(3,'ex'),dnw:()=>{const n=nextL();run({m:'L',id:n.id,ti:n.t,s:n.s,i:0,dk:'nw'})},dgm:()=>{S.dy.gp=1;newG(1,'w',1)}}}
+function play(){let l=S.pl||1,c='w';const r=()=>h(top('კომპიუტერთან თამაში')+(S.game?'<button class="b p" data-a="gc">დაწყებული თამაშის გაგრძელება</button>':'')+'<div class="cd"><b>სირთულე</b>'+LV.map((x,i)=>'<button class="b'+(l==i+1?' p':'')+'" data-a="lv" data-v="'+(i+1)+'">'+x+' — '+LD[i]+'</button>').join('')+'</div><div class="cd"><b>რომელი ფერით ითამაშებ?</b><div class="r">'+[['w','თეთრებით'],['b','შავებით']].map(([v,x])=>'<button class="b'+(c==v?' p':'')+'" data-a="cc" data-v="'+v+'">'+x+'</button>').join('')+'</div></div><button class="b'+(S.game?'':' p')+'" data-a="go">ახალი თამაშის დაწყება</button>');
+ACT={lv:v=>{l=+v;S.pl=l;sv();r()},cc:v=>{c=v;r()},go:()=>newG(l,c,0),gc:resume};r()}
+function newG(l,c,v){G={p:fen(v?PW:START),l,c,v,h:[],k:[],o:null,th:0};G.k.push(tf(G.p,1));S.game={l,c,v,m:[]};sv();gScr();if(c=='b')aiT()}
+function resume(){const s=S.game;G={p:fen(s.v?PW:START),l:s.l,c:s.c,v:s.v,h:[],k:[],o:null,th:0};G.k.push(tf(G.p,1));for(const u of s.m){const m=lg(G.p).find(x=>uci(x)==u);if(!m)break;G.h.push({f:m.f,t:m.t,u:iw(m.pc)==(s.c=='w'),fen:tf(G.p),uci:u,n:G.p.fm});mk(G.p,m);G.k.push(tf(G.p,1))}gScr();if(G.p.turn!=G.c)aiT()}
+const cf=(b,f)=>{if(b.dataset.c)f();else{b.dataset.c=1;b.textContent='დაადასტურე — კიდევ დააჭირე'}};
+function gScr(){h(top('კომპიუტერთან თამაში')+'<div class="m">'+(G.v?'პაიკების ომი: ვინც პირველი მიიყვანს პაიკს ბოლო რიგამდე, ის იგებს.':'სირთულე: '+LV[G.l-1]+' · შენ თამაშობ '+(G.c=='w'?'თეთრებით':'შავებით'))+'</div><div class="cap" id="c1"></div><div id="bh"></div><div class="cap" id="c2"></div><div id="fb" class="fb"></div><div class="r"><button class="b" data-a="gh">მინიშნება</button><button class="b" data-a="gu">სვლის გაუქმება</button></div><div class="r"><button class="b" data-a="gr">თავიდან</button><button class="b" data-a="gx">დანებება</button></div><div id="an"></div>');
+ACT={gh:gHint,gu:gU,gr:(v,b)=>cf(b,()=>newG(G.l,G.c,G.v)),gx:(v,b)=>cf(b,()=>{if(!G.o)gEnd({k:'res',w:op(G.c)})}),gn:()=>G.v?newG(1,'w',1):play()};
+BD=Board(document.getElementById('bh'));BD.flip=G.c=='b';BD.pos=G.p;BD.pick=s=>!G.o&&!G.th&&G.p.turn==G.c&&!!G.p.b[s]&&iw(G.p.b[s])==(G.c=='w');BD.tg=s=>tg(G.p,s);BD.mv=gMove;BD.onSel=s=>say(PN[U(G.p.b[s])][0]+': '+RU[U(G.p.b[s])]+(tg(G.p,s).length?'':' ახლა ამ ფიგურას სვლა არ აქვს.'),'');
+BD.tap=s=>{if(!G.o&&!G.th&&G.p.turn==G.c)say(G.p.b[s]?'ეს მოწინააღმდეგის ფიგურაა. დააჭირე შენს ფიგურას.':'ჯერ შენს ფიგურას დააჭირე, მერე — უჯრას.','')};
+const l=G.h[G.h.length-1];if(l)BD.mk.ls=[l.f,l.t];BD.render();caps();say(G.o?'თამაში დასრულდა.':G.p.turn==G.c?'შენი სვლაა. დააჭირე ფიგურას — მონიშნულ უჯრებზე შეგიძლია გადატანა.':'კომპიუტერი ფიქრობს…','')}
+function caps(){const n={};for(const x of G.p.b)if(x)n[x]=(n[x]||0)+1;const ini=G.v?{P:8,p:8}:{Q:1,R:2,B:2,N:2,P:8,q:1,r:2,b:2,n:2,p:8},lost=c=>Object.keys(ini).filter(x=>iw(x)==(c=='w')).map(x=>pcH(x).repeat(Math.max(0,ini[x]-(n[x]||0)))).join(''),mt=c=>G.p.b.reduce((s,x)=>s+(x&&iw(x)==(c=='w')?V[U(x)]:0),0),d=Math.round((mt(G.c)-mt(op(G.c)))/100);
+const a=document.getElementById('c1'),b=document.getElementById('c2');if(!a||!b)return;a.innerHTML=lost(G.c)+(d<0?' <span class="m">+'+(-d)+'</span>':'');b.innerHTML=lost(op(G.c))+(d>0?' <span class="m">+'+d+'</span>':'')}
+function gMove(f,t){const ms=lg(G.p).filter(m=>m.f==f&&m.t==t);if(!ms.length){say(wi(G.p,f,t),'no');BD.mk.gd=tg(G.p,f);BD.flash(t);return}if(ms.length>1)return BD.promo(G.c=='w',q=>gDo(ms.find(m=>U(m.pr)==q),1));gDo(ms[0],1)}
+function gDo(m,u){G.h.push({f:m.f,t:m.t,u,fen:tf(G.p),uci:uci(m),n:G.p.fm});mk(G.p,m);G.k.push(tf(G.p,1));if(S.game)S.game.m.push(uci(m));sv();BD.sel=-1;BD.ts=[];BD.mk={ls:[m.f,m.t]};BD.render();caps();const st=gSt();if(st)return gEnd(st);say(u?me(m,G.p):ce(m),'');if(u)aiT()}
+function ce(m){let s=m.fl=='k'||m.fl=='q'?'კომპიუტერმა როქი გააკეთა.':'კომპიუტერმა '+PN[U(m.pc)][0]+' '+sn(m.f)+'-დან '+sn(m.t)+'-ზე გადაიტანა'+(m.cp?' და შენი '+PN[U(m.cp)][0]+' აიღო.':'.');if(chk(G.p,G.p.turn))s+=' შახი! შენი მეფე საფრთხეშია — დაიცავი.';return s+' შენი სვლაა.'}
+function aiT(){G.th=1;say('კომპიუტერი ფიქრობს…','');const k=SCR,g0=G;setTimeout(()=>{if(k!=SCR||g0!=G){g0.th=0;return}const m=ai(G.p,G.l);G.th=0;if(m&&k==SCR)gDo(m,0)},350)}
+function gSt(){if(G.v){const x=G.h[G.h.length-1];if(/[qrbn]$/.test(x.uci))return{k:'pw',w:x.u?G.c:op(G.c)};const c=k=>G.p.b.filter(y=>y==(k=='w'?'P':'p')).length;if(!c('w')||!c('b'))return{k:'np',w:c('w')?'w':c('b')?'b':null}}return stat(G.p,G.k)}
+function gU(){if(G.th||!G.h.some(x=>x.u))return;if(G.o){S.gm.pop();G.o=null}while(G.h.length){const x=G.h.pop();um(G.p);G.k.pop();if(x.u)break}S.game={l:G.l,c:G.c,v:G.v,m:G.h.map(x=>x.uci)};sv();gScr();say('სვლა გაუქმდა. სცადე სხვა სვლა.','')}
+function gHint(){if(G.o||G.th||G.p.turn!=G.c)return;say('ვფიქრობ…','');const k=SCR;setTimeout(()=>{if(k!=SCR)return;const r=think(G.p,3,1000,0);if(!r)return;const e=hx(G.p,r.m);BD.mk.hn=[r.m.f,r.m.t];BD.mk.ar=[[r.m.f,r.m.t,'rgba(40,110,255,.85)']];BD.render();S.hn=(S.hn||0)+1;sv();say('<b>მინიშნება:</b> '+e.a+'<br><b>რატომ:</b> '+e.w.join(' '),'')},60)}
+function gEnd(st){G.o=st;S.game=null;const wn=st.w==G.c,d=!st.w,why={mate:'შამათი',stale:'პატი',fifty:'50 სვლის წესი',ins:'შამათისთვის ფიგურები აღარ კმარა',rep:'პოზიცია სამჯერ განმეორდა',res:'დანებება',pw:'პაიკმა ბოლო რიგს მიაღწია',np:'პაიკები აღარ დარჩა'}[st.k];
+S.gm.push({d:day(),l:G.l,v:G.v,r:d?'d':wn?'w':'l'});if(G.v&&S.dy.gp){S.dy.gm=1;S.dy.gp=0;dyChk()}ach();sv();BD.render();
+say(d?'ფრე — '+why+'.':wn?'შენ მოიგე! ('+why+')':'ამჯერად კომპიუტერმა მოიგო ('+why+'). წაგება სწავლის ნაწილია — ყოველი თამაში გაძლიერებს.',wn?'ok':'');
+const an=document.getElementById('an'),bt='<button class="b p" data-a="gn">ახალი თამაში</button>'+(G.v?'<button class="b" data-a="dy">ვარჯიშზე დაბრუნება</button>':'');if(!an)return;if(G.v){an.innerHTML=bt;return}anl(an,bt)}
+function cls(p,u,b){const k=x=>S.mi[x]=(S.mi[x]||0)+1;mk(p,b);const bm=!lg(p).length&&chk(p,p.turn);um(p);if(bm){k('gmate');return'შამათის გამოცხადება შეგეძლო: '+PN[U(b.pc)][0]+' '+sn(b.t)+'-ზე.'}
+mk(p,u);const om=m1(p),my=op(p.turn);let hg=null;if(!om)for(const m of lg(p))if(m.cp&&m.fl!='e'&&(!att(p,m.t,my)||V[U(m.cp)]>V[U(m.pc)])){hg=m;break}um(p);
+if(om){k('gallow');return'ამ სვლის შემდეგ მოწინააღმდეგეს შამათის გამოცხადება შეეძლო. ყოველთვის შეამოწმე, რა ემუქრება შენს მეფეს.'}
+if(b.cp&&!u.cp){k('gmiss');return'შეგეძლო მოწინააღმდეგის '+PN[U(b.cp)][2]+' აღება '+sn(b.t)+'-ზე.'}
+if(hg){k('ghang');return'შენი '+PN[U(hg.cp)][0]+' ('+sn(hg.t)+') დაუცველი დარჩა — მოწინააღმდეგეს მისი აღება შეეძლო.'}k('gweak');return'უკეთესი იყო: '+PN[U(b.pc)][0]+' '+sn(b.t)+'-ზე.'}
+function anl(el,bt){const us=G.h.filter(x=>x.u),res=[],T0=Date.now(),k=SCR;let i=0;el.innerHTML='<div class="m">ვაანალიზებ თამაშს…</div>';
+const go=()=>{if(k!=SCR)return;if(i>=us.length||Date.now()-T0>6000){const t3=res.sort((a,b)=>b.l-a.l).slice(0,3).sort((a,b)=>a.n-b.n);el.innerHTML='<div class="cd"><b>თამაშის მოკლე ანალიზი</b><br>'+(t3.length?t3.map(r=>'სვლა '+r.n+': '+r.t).join('<br>')+'<div class="m">შეცდომებზე ვსწავლობთ — შემდეგ ჯერზე ეს მოგეხმარება.</div>':'დიდი შეცდომა ვერ ვიპოვე — ყოჩაღ!')+'</div>'+bt;sv();return}
+const x=us[i++],p=fen(x.fen),u=lg(p).find(m=>uci(m)==x.uci),b=think(p,2,250,0);if(u&&b&&uci(b.m)!=x.uci){const v=sc(p,u);if(b.v-v>=150)res.push({n:x.n,l:b.v-v,t:cls(p,u,b.m)})}setTimeout(go,0)};setTimeout(go,30)}
+const dt=d=>new Date(d*864e5).toISOString().slice(5,10).split('-').reverse().join('.');
+function prog(){const k=LST.filter(l=>dn(l.id)).length,nl=nextL(),g=S.gm,w=g.filter(x=>x.r=='w').length,d=g.filter(x=>x.r=='d').length,mi=Object.entries(S.mi).sort((a,b)=>b[1]-a[1]).slice(0,3),wk=mi.map(x=>x[0]).filter(x=>LS(x)&&dn(x));
+h(top('ჩემი პროგრესი')+'<div class="cd">ნასწავლი გაკვეთილები: <b>'+k+' / '+LST.length+'</b><div class="bar"><i style="width:'+Math.round(k/LST.length*100)+'%"></i></div><div class="m">ახლა სწავლობ: '+(nl?nl.t:'ყველაფერი ნასწავლია!')+'</div></div><div class="cd">სწორად შესრულებული სავარჯიშოები: <b>'+S.ok+'</b><br>გასამეორებელი დღეს: <b>'+dueL().length+'</b><br>ვარჯიში ზედიზედ: <b>'+S.sk.n+'</b> დღე<br>გამოყენებული მინიშნებები: <b>'+(S.hn||0)+'</b></div>'+
+'<div class="cd"><b>ხშირი შეცდომები</b><br>'+(mi.length?mi.map(([x,n])=>(LS(x)?LS(x).t:GM[x]||x)+' — '+n).join('<br>'):'ჯერ შეცდომები არ გაქვს.')+(wk.length?'<button class="b" data-a="wk">სუსტ თემებზე ვარჯიში</button>':'')+'</div>'+
+'<div class="cd"><b>თამაშები</b><br>სულ: '+g.length+' · მოგება: '+w+' · ფრე: '+d+' · წაგება: '+(g.length-w-d)+g.slice(-5).reverse().map(x=>'<div class="m">'+dt(x.d)+' · '+(x.v?'პაიკების ომი':LV[x.l-1])+' · '+{w:'მოგება',l:'წაგება',d:'ფრე'}[x.r]+'</div>').join('')+'</div>'+
+'<div class="cd"><b>მიღწევები</b>'+AC.map(([x,t,s])=>'<div style="color:var('+(S.ach[x]?'--tx':'--tx2')+')">'+(S.ach[x]?'★':'☆')+' '+t+' <span class="m">— '+s+'</span></div>').join('')+'</div><button class="b" data-a="ls">გაკვეთილების სია</button><button class="b" data-a="gl">ლექსიკონი</button><button class="b" data-a="ts">აპლიკაციის შემოწმება (ტესტები)</button>'+(CAN?'':'<div class="m">შენიშვნა: მეხსიერება მიუწვდომელია — პროგრესი დახურვისას არ შეინახება.</div>'));ACT={wk:()=>drills(3,null,wk)}}
+function glo(){h(top('ლექსიკონი')+GLO.map(([t,d])=>'<div class="cd"><b>'+t+'</b> — '+d+'</div>').join(''));ACT={}}
+const KW='r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1',pft=(f,a)=>{const p=fen(f);for(let d=1;d<=a.length;d++){const n=pf(p,d);if(n!=a[d-1])return'სიღრმე '+d+': '+n+' ≠ '+a[d-1]}return true},pl=(p,u)=>mk(p,lg(p).find(m=>uci(m)==u));
+function stR(P0,f,st){const seen=new Set([f]),q=[f],pc=P0.b[f];while(q.length){const s=q.shift(),P=cl(P0);P.b[f]=null;P.b[s]=pc;P.turn='w';for(const m of lg(P))if(m.f==s&&!seen.has(m.t)){seen.add(m.t);q.push(m.t)}}return st.split(' ').every(x=>seen.has(si(x)))}
+function uiT(){const bk=JSON.stringify(S),s0=SE,bd=[];for(const f of[home,lst,daily,play,prog,glo,()=>openL('R',0),()=>openL('fg',0)]){try{f()}catch(e){bd.push(e.message)}A.querySelectorAll('button').forEach(b=>{if(b.scrollWidth>b.clientWidth+2)bd.push(b.textContent)})}S=JSON.parse(bk);SE=s0;sv();return bd.length?bd.slice(0,3).join('; '):true}
+function starT(){const bk=JSON.stringify(S),s0=SE;let fail=null;
+for(const l of LST)l.s.forEach((st,i)=>{if(fail||st[0]!='s')return;openL(l.id,i);for(let n=0;n<40&&!ST.done;n++){const P=ST.p,f=ST.cur,pc=P.b[f],pv={},q=[f];pv[f]=-1;let gl=-1;
+while(q.length&&gl<0){const s=q.shift(),Q=cl(P);Q.b[f]=null;Q.b[s]=pc;Q.turn='w';for(const m of lg(Q))if(m.f==s&&!(m.t in pv)){pv[m.t]=s;if(ST.st.includes(m.t)){gl=m.t;break}q.push(m.t)}}
+if(gl<0)break;let x=gl;while(pv[x]!=f)x=pv[x];exMove(f,x)}if(!ST.done)fail=l.t});
+S=JSON.parse(bk);SE=s0;sv();return fail?'ვერ დასრულდა: '+fail:true}
+const TS=[['საწყისი პოზიცია: 20 / 400 / 8902 სვლა',()=>pft(START,[20,400,8902])],['რთული პოზიცია №1 — როქი, ენპასანი, გარდაქმნა: 48 / 2039 / 97862',()=>pft(KW,[48,2039,97862])],['რთული პოზიცია №2 — ენპასანი და დაბმული ფიგურები: 14 / 191 / 2812 / 43238',()=>pft('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1',[14,191,2812,43238])],['რთული პოზიცია №3 — გარდაქმნა შახის დროს: 6 / 264 / 9467',()=>pft('r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1',[6,264,9467])],['რთული პოზიცია №4: 44 / 1486 / 62379',()=>pft('rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8',[44,1486,62379])],
+['სვლის გაუქმება პოზიციას ზუსტად აღადგენს',()=>{const p=fen(KW),a=tf(p);for(const m of lg(p)){mk(p,m);for(const n of lg(p)){const b=tf(p);mk(p,n);um(p);if(tf(p)!=b)return uci(m)+' '+uci(n)}um(p);if(tf(p)!=a)return uci(m)}return true}],
+['შამათის ამოცნობა',()=>{const p=fen(START);['f2f3','e7e5','g2g4','d8h4'].forEach(u=>pl(p,u));const s=stat(p);return!!s&&s.k=='mate'&&s.w=='b'}],['პატის ამოცნობა',()=>{const s=stat(pos('kh8 Qg6 Kf7',{t:'b'}));return!!s&&s.k=='stale'}],['ფრე: არასაკმარისი ფიგურები',()=>ins(pos('Ke4 kc6'))&&ins(pos('Ke4 kc6 Bc1'))&&!ins(pos('Ke4 kc6 Ra1'))],
+['ფრე: პოზიციის სამგზის გამეორება',()=>{const p=fen(START),k=[tf(p,1)];'g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8'.split(' ').forEach(u=>{pl(p,u);k.push(tf(p,1))});const s=stat(p,k);return!!s&&s.k=='rep'}],
+['როქი: დაშვებული და აკრძალული შემთხვევები',()=>{const c=(x,o)=>lg(pos(x,o)).some(m=>m.fl=='k');return c('Ke1 Rh1',{c:'K'})&&!c('Ke1 Rh1 bc4',{c:'K'})&&!c('Ke1 Rh1 re8',{c:'K'})&&!c('Ke1 Rh1 Nf1',{c:'K'})&&!c('Ke1 Rh1')}],
+['ენპასანი მხოლოდ მაშინვე',()=>{const p=fen(START),e=()=>lg(p).some(m=>m.fl=='e');['e2e4','a7a6','e4e5','d7d5'].forEach(u=>pl(p,u));const a=e();pl(p,'a2a3');pl(p,'h7h6');return a&&!e()}],['პაიკის გარდაქმნა 4 ფიგურად',()=>lg(pos('Pe7')).filter(m=>m.pr).map(m=>m.pr).sort().join('')=='BNQR'],
+['არასწორი სვლა იბლოკება და აიხსნება',()=>[['Rd4','d4','e5'],['Nd4','d4','d6'],['Pe4','e4','e3'],['Ke1 Be2 re8','e2','d3'],['Ke1 Rd1','e1','d1'],['Bc1 Pd2','c1','e3']].every(([x,f,t])=>{const p=pos(x);return!lg(p).some(m=>m.f==si(f)&&m.t==si(t))&&/[ა-ჰ]/.test(wi(p,si(f),si(t)))})],
+['კომპიუტერი ყოველთვის წესიერ სვლას აკეთებს (3 დონე)',()=>[START,KW].every(f=>[1,2,3].every(l=>{const p=fen(f),m=ai(p,l,1);return!!m&&lg(p).some(x=>uci(x)==uci(m))}))],['კომპიუტერი ერთსვლიან შამათს პოულობს',()=>{const p=pos('kg8 pf7 pg7 ph7 Ra1 Kg1'),r=think(p,2,800,0);mk(p,r.m);const s=stat(p);return!!s&&s.k=='mate'}],
+['მინიშნება: წესიერი სვლა და ახსნა',()=>{const p=fen(START),r=think(p,2,400,0),e=hx(p,r.m);return lg(p).some(x=>uci(x)==uci(r.m))&&e.w.length>0}],
+['გაკვეთილები: ყველა სავარჯიშოს აქვს ამოხსნა',()=>{for(const l of LST)for(const[k,x,p,o]of l.s){const P=pos(p,o);if(k=='m'&&!lg(P).some(m=>gok(P,m,o.g||'any')[0]))return l.t+': '+x;if(k=='s'&&!stR(P,si(p.split(' ')[0].slice(1)),o.st))return l.t+': '+x;if(k=='t'&&!o.a)return l.t}return true}],
+['ვარსკვლავების სავარჯიშოები ბოლომდე სრულდება (ეტლის ჩათვლით)',starT],
+['ტექსტებში ინგლისური სიტყვები არ არის',()=>{const t=LST.flatMap(l=>[l.t,l.r,l.a,...l.s.flatMap(s=>[s[1],s[3].h,s[3].w,...(s[3].q||[])])]).concat(Object.values(RU),AC.flat(),GLO.flat(),LV,LD,PR).filter(Boolean),b=t.filter(x=>/[a-zA-Z]{3,}/.test(x));return b.length?b[0]:true}],
+['თამაშის აღდგენა სვლების სიიდან',()=>{const p=fen(START);['e2e4','e7e5','g1f3'].forEach(u=>pl(p,u));return tf(p)=='rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2'}],['პროგრესის შენახვა და აღდგენა',()=>{const a=JSON.stringify(S);return JSON.stringify(JSON.parse(a))==a}],['ეკრანები იხსნება, ღილაკებზე ტექსტი არ იჭრება',uiT]];
+function tests(){h(top('აპლიკაციის შემოწმება')+'<div class="cd">ავტომატური ტესტები ამოწმებს ჭადრაკის წესებს, კომპიუტერს, გაკვეთილებს და ეკრანებს. ტელეფონზე ამას დაახლოებით ნახევარი წუთი სჭირდება.</div><button class="b p" data-a="rt">ტესტების გაშვება</button><div id="tr"></div>');ACT={rt:runT}}
+function runT(){if(QT)return;QT=1;const R=[];let i=0;const out=()=>{const ok=R.filter(x=>x[1]).length;return'<div class="fb '+(ok==R.length?'ok':'no')+'">გავიდა: '+ok+' / '+R.length+'</div>'+R.map(([n,o,r,t])=>'<div class="cd">'+(o?'✓':'✗')+' '+n+' <span class="m">('+t+' მწ)'+(o?'':' — '+r)+'</span></div>').join('')+(CAN?'':'<div class="m">მეხსიერება მიუწვდომელია — პროგრესი დახურვისას არ შეინახება.</div>')};
+const nx=()=>{tests();const el=document.getElementById('tr');if(i>=TS.length){QT=0;el.innerHTML=out();return}el.innerHTML='<div class="fb">მიმდინარეობს '+(i+1)+' / '+TS.length+': '+TS[i][0]+'</div>';setTimeout(()=>{const[n,f]=TS[i],t0=Date.now();let r;try{r=f()}catch(e){r='შეცდომა: '+e.message}R.push([n,r===true,r,Date.now()-t0]);i++;nx()},40)};nx()}
+function icon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#3b2a1e';x.fillRect(0,0,180,180);x.translate(8,5);x.scale(1.7,1.7);x.lineWidth=4;x.lineJoin='round';x.fillStyle='#fff';x.strokeStyle='#1e1b18';for(const d of[BSP,NKP]){const p=new Path2D(d);x.fill(p);x.stroke(p)}x.fillStyle='#1e1b18';x.beginPath();x.arc(40,31,3.5,0,7);x.fill();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}}
+icon();home();
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+  </html>
